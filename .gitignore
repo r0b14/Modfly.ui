@@ -27,3 +27,6 @@ pnpm-debug.log*
 # Storybook
 /storybook-static
 capturas-telas
+
+**/storybook-static/
+*.tsbuildinfo
