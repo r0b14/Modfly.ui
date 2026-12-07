@@ -24,7 +24,11 @@ apps/docs/app/(dashboard)/docs/components/cards/page.tsx        ✓
 
 > **Por quê?** A rota estática é pré-renderizada (`○ Static` no build do Next.js), tem melhor performance e isola o conteúdo de cada componente sem lógica de switch/case.
 
-O `[slug]/page.tsx` dinâmico continua funcionando como fallback para componentes que ainda não têm página dedicada.
+Registre o componente em `apps/docs/lib/routes.ts`, fonte do sitemap, e no `Sidebar`.
+
+### Idiomas
+
+A página tem as versões em português e inglês no mesmo arquivo: `PtContent` e `EnContent`, cada uma com suas entradas de TOC (`PT_TOC_ENTRIES` e `EN_TOC_ENTRIES`), renderizadas por `<Lang pt={<PtContent />} en={<EnContent />} />`, de `@/lib/i18n`. Os trechos abaixo mostram a versão em português. Use como referência `apps/docs/app/(dashboard)/docs/components/check/page.tsx`.
 
 ---
 
@@ -67,8 +71,8 @@ O wrapper externo é sempre um grid de duas colunas: conteúdo principal + TOC l
 ```tsx
 export default function NomeComponentePage() {
   return (
-    <div className="grid grid-cols-[1fr_260px] min-h-screen">
-      <div className="min-w-0 px-10">
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
         <header className="doc-head">...</header>
         <article className="doc-prose">...</article>
       </div>
@@ -152,9 +156,7 @@ Sub-seções usam `<h3 className="doc-h3">` com `id` e `style={{ scrollMarginTop
 
 ## 7. Preview inline do componente
 
-**Nunca importe o componente real diretamente** — ele depende de assets (PNG/SVG) e CSS que não funcionam no Next.js App Router sem configuração adicional.
-
-Recrie o componente visualmente com JSX + estilos inline:
+O site não depende de `@modfly/ui`. Recrie o componente visualmente com JSX + estilos inline:
 
 ```tsx
 {/* Caixa de preview */}
@@ -184,7 +186,7 @@ Recrie o componente visualmente com JSX + estilos inline:
 
 ### SVGs embutidos
 
-Se o componente usa um SVG de asset, copie o conteúdo do SVG e crie um componente React inline — **não use `<img src="...">`**:
+Use a arte original, nunca uma versão redesenhada. SVG pequeno vira um componente React na página; artes maiores são copiadas para `apps/docs/public/<slug>/`:
 
 ```tsx
 function BookGreenIcon() {
@@ -427,8 +429,8 @@ const TOC_ENTRIES = [
 
 export default function NomeComponentePage() {
   return (
-    <div className="grid grid-cols-[1fr_260px] min-h-screen">
-      <div className="min-w-0 px-10">
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
 
         <header className="doc-head">
           <div className="doc-cat">Moléculas · Referência</div>
@@ -546,13 +548,12 @@ export default function NomeComponentePage() {
 
 ```
 [ ] Rota estática criada em /docs/components/<slug>/page.tsx
-[ ] Todos os textos em PT-BR (sem mistura com EN)
+[ ] Textos completos em português e inglês
 [ ] doc-cat com a categoria correta (átomo/molécula/organismo/template)
 [ ] 5 seções numeradas com IDs corretos para scroll-spy
 [ ] TOC_ENTRIES corresponde exatamente aos IDs das seções
-[ ] Preview recria o componente inline (sem import do curso-template)
-[ ] SVGs embutidos como componentes React (não <img src>)
-[ ] Tabela de props cobre todas as props da interface TypeScript
+[ ] Preview conferido lado a lado com a story do Storybook
+[ ] Tabela de props bate com os tipos exportados em packages/ui/src/index.ts
 [ ] DocCodeBlock tem prop `raw` com o código limpo para COPIAR
 [ ] Pager aponta para os vizinhos corretos na ordem do sidebar
 [ ] Build limpo: npx turbo run build --filter=docs sem erros
@@ -562,7 +563,7 @@ export default function NomeComponentePage() {
 
 ## Referências
 
-- Implementação de referência: [`apps/docs/app/(dashboard)/docs/components/citation/page.tsx`](apps/docs/app/(dashboard)/docs/components/citation/page.tsx)
-- Shared components: [`apps/docs/components/docs/`](apps/docs/components/docs/)
-- CSS das classes: [`apps/docs/app/globals.css`](apps/docs/app/globals.css)
-- Padrão das páginas Getting Started: [`apps/docs/app/(dashboard)/docs/getting-started/[slug]/page.tsx`](apps/docs/app/(dashboard)/docs/getting-started/%5Bslug%5D/page.tsx)
+- Implementação de referência: [`apps/docs/app/(dashboard)/docs/components/citation/page.tsx`](../../apps/docs/app/(dashboard)/docs/components/citation/page.tsx)
+- Shared components: [`apps/docs/components/docs/`](../../apps/docs/components/docs/)
+- CSS das classes: [`apps/docs/app/globals.css`](../../apps/docs/app/globals.css)
+- Padrão das páginas Getting Started: [`apps/docs/app/(dashboard)/docs/getting-started/[slug]/page.tsx`](../../apps/docs/app/(dashboard)/docs/getting-started/%5Bslug%5D/page.tsx)
