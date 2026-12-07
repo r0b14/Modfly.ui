@@ -74,7 +74,7 @@ O envio separa **resultado binário** de **respostas detalhadas**. Erros remotos
 
 ## Documentação
 
-[Site](https://modfly.design) · [Contrato e homologação](../../docs/integracoes/avamec-v1.1.md) · [Status da release](../../docs/projeto/entrega-v1.1.md)
+[Site](https://modfly.design) · [Contrato e homologação](../../docs/integracoes/avamec-v1.1.md) · [Pendências da release](../../docs/projeto/pendencias.md)
 
 Os domínios públicos ainda dependem da configuração de publicação. Homologação real é uma condição de lançamento, não uma consequência dos testes com simulador.
 

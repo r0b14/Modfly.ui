@@ -28,4 +28,4 @@
 - Aula de exemplo consome os novos pacotes.
 - CI com lint, tipos, builds, testes de comportamento, navegador e consumidores externos.
 
-Esta seção não registra uma publicação já realizada. Consulte `docs/projeto/entrega-v1.1.md` para evidências e condições de lançamento.
+Esta seção não registra uma publicação já realizada. Consulte `docs/projeto/pendencias.md` para o que falta no lançamento.
