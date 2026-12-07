@@ -62,7 +62,7 @@ export const TooltipLegacy: React.FC<TooltipLegacyProps> = ({
 
     let left = 0;
     let top = trigger.top - tooltipHeight - arrowHeight - spacing;
-    let transform = '';
+    const transform = '';
 
     // Calcular posição horizontal inicial baseado na preferência
     if (window.innerWidth <= 768) {

@@ -16,7 +16,7 @@ export const ButtonPdfDownload: React.FC<ButtonPdfDownloadProps> = ({
       const parsedUrl = new URL(url, window.location.origin);
       const pathname = parsedUrl.pathname;
       const segments = pathname.split('/');
-      let lastSegment = segments.pop() || 'download.pdf';
+      const lastSegment = segments.pop() || 'download.pdf';
 
       // Remover extensão
       const extensionIndex = lastSegment.lastIndexOf('.');
@@ -37,7 +37,7 @@ export const ButtonPdfDownload: React.FC<ButtonPdfDownloadProps> = ({
 
       return decodeURIComponent(cleanName) + extension;
     } catch {
-      let lastSegment = url.split('/').pop() || 'download.pdf';
+      const lastSegment = url.split('/').pop() || 'download.pdf';
       const extensionIndex = lastSegment.lastIndexOf('.');
       const extension =
         extensionIndex !== -1 ? lastSegment.substring(extensionIndex) : '';

@@ -54,7 +54,15 @@ export const Carousel: React.FC<CarouselProps> = ({ items }) => {
             const Card = CARD_BY_SCHEME[colorScheme];
 
             return (
-              <div key={index} className="flex-shrink-0 w-full">
+              <div
+                key={index}
+                className="flex-shrink-0 w-full"
+                aria-hidden={index !== slideNow}
+                style={{
+                  visibility: index === slideNow ? 'visible' : 'hidden',
+                  transition: 'visibility 0.5s',
+                }}
+              >
                 <div className="relative rounded-xl overflow-hidden min-h-[200px] flex items-center">
                   <Card
                     aria-hidden="true"
@@ -75,7 +83,7 @@ export const Carousel: React.FC<CarouselProps> = ({ items }) => {
           onClick={prevSlide}
           disabled={slideNow === 0}
           aria-label="Slide anterior"
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-20 p-4 focus:outline-none transition-transform hover:scale-110 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="absolute left-0 top-1/2 -translate-y-1/2 z-20 p-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#285C93] transition-transform hover:scale-110 disabled:opacity-30 disabled:cursor-not-allowed"
           style={{ color: currentArrowColor }}
         >
           <Arrow className="w-[15px] h-[30px] rotate-180" />
@@ -83,9 +91,9 @@ export const Carousel: React.FC<CarouselProps> = ({ items }) => {
         <button
           type="button"
           onClick={nextSlide}
-          disabled={slideNow === items.length - 1}
+          disabled={slideNow >= items.length - 1}
           aria-label="Próximo slide"
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-20 p-4 focus:outline-none transition-transform hover:scale-110 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="absolute right-0 top-1/2 -translate-y-1/2 z-20 p-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#285C93] transition-transform hover:scale-110 disabled:opacity-30 disabled:cursor-not-allowed"
           style={{ color: currentArrowColor }}
         >
           <Arrow className="w-[15px] h-[30px]" />
@@ -100,6 +108,7 @@ export const Carousel: React.FC<CarouselProps> = ({ items }) => {
               type="button"
               onClick={() => goToSlide(index)}
               aria-label={`Ir para slide ${index + 1}`}
+              aria-current={index === slideNow ? 'true' : undefined}
               className="p-1"
             >
               <span

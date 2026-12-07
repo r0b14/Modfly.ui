@@ -65,7 +65,12 @@ export const CardFlip: React.FC<CardFlipProps> = ({ items }) => {
                 {/* FRENTE DO CARD */}
                 <div
                   className="absolute w-full h-full rounded-[40px] shadow-lg overflow-hidden flex flex-col"
-                  style={{ backfaceVisibility: "hidden", background: scheme.front }}
+                  style={{
+                    backfaceVisibility: "hidden",
+                    background: scheme.front,
+                    visibility: isFlipped ? "hidden" : "visible",
+                    transition: "visibility 0.7s",
+                  }}
                 >
                   <div className="px-6 md:px-8 pt-6 md:pt-8 pb-4 md:pb-6">
                     <h3 className="text-center leading-tight text-[20px] md:text-[24px] font-bold text-black">
@@ -85,11 +90,11 @@ export const CardFlip: React.FC<CardFlipProps> = ({ items }) => {
 
                   <button
                     type="button"
-                    className="pb-6 md:pb-8 pt-4 flex justify-center cursor-pointer bg-transparent border-none w-full focus:outline-none"
+                    className="pb-6 md:pb-8 pt-4 flex justify-center cursor-pointer bg-transparent border-none w-full focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#285C93]"
                     onClick={() => handleFlip(index)}
                     onMouseEnter={() => setHoveredIndex(index)}
                     onMouseLeave={() => setHoveredIndex(null)}
-                    aria-expanded={isFlipped}
+                    aria-label={`Virar cartão: ${title}`}
                   >
                     <ButtonIcon
                       aria-hidden="true"
@@ -105,6 +110,8 @@ export const CardFlip: React.FC<CardFlipProps> = ({ items }) => {
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
                     background: BACK_BG,
+                    visibility: isFlipped ? "visible" : "hidden",
+                    transition: "visibility 0.7s",
                   }}
                   onClick={() => handleFlip(index)}
                 >
@@ -117,6 +124,17 @@ export const CardFlip: React.FC<CardFlipProps> = ({ items }) => {
                       )}
                     </div>
                   </div>
+
+                  {/* O clique no verso inteiro também desvira; este botão atende teclado e leitor de tela. */}
+                  <button
+                    type="button"
+                    aria-label={`Voltar à frente do cartão: ${title}`}
+                    className="absolute inset-0 w-full h-full bg-transparent border-none rounded-[40px] pointer-events-none focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#285C93]"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleFlip(index);
+                    }}
+                  />
 
                   <div className="absolute bottom-0 left-0 right-0 w-full">
                     <scheme.Wave

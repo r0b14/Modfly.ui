@@ -1,5 +1,5 @@
 import React from "react";
-import starIcon from "./assets/star.svg";
+import StarIcon from "./assets/star.svg";
 
 export interface StarListItem {
   textBold: string;
@@ -45,9 +45,8 @@ export const StarList: React.FC<StarListProps> = ({
                 
                 {/* Estrela e Texto */}
                 <div className="flex justify-center items-center ml-8">
-                  <img
-                    src={starIcon}
-                    alt=""
+                  <StarIcon
+                    aria-hidden="true"
                     className="w-10 h-10 m-4 ml-[-35px] shrink-0"
                   />
                   <p className="text-[#333333] leading-relaxed">

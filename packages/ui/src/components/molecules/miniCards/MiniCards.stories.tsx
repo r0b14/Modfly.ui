@@ -16,13 +16,13 @@ export const Default: Story = {
       [
         "Passo A",
         "Descrição detalhada do Passo A que aparece ao clicar.",
-        "https://via.placeholder.com/300x200",
+        "https://placehold.co/300x200",
         1,
       ],
       [
         "Passo B",
         "Descrição detalhada do Passo B com fundo verde.",
-        "https://via.placeholder.com/300x200",
+        "https://placehold.co/300x200",
         2,
       ],
     ],

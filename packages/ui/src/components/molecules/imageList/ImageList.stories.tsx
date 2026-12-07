@@ -14,8 +14,8 @@ export const Default: Story = {
   args: {
     items: [
       {
-        imgSrc: "https://via.placeholder.com/1080x500",
-        imgFallback: "https://via.placeholder.com/1080x500",
+        imgSrc: "https://placehold.co/1080x500",
+        imgFallback: "https://placehold.co/1080x500",
         fonte: "Fonte: elaboração própria.",
         descricao: "Descrição detalhada que aparece ao clicar no botão de expandir.",
         barColor: "#298BCA",
@@ -24,8 +24,8 @@ export const Default: Story = {
         descriptionBoxColor: "#E1EFFF",
       },
       {
-        imgSrc: "https://via.placeholder.com/1080x500",
-        imgFallback: "https://via.placeholder.com/1080x500",
+        imgSrc: "https://placehold.co/1080x500",
+        imgFallback: "https://placehold.co/1080x500",
         fonte: "Fonte: elaboração própria.",
         descricao: "Segundo item da lista, com cor de destaque diferente.",
         barColor: "#649753",

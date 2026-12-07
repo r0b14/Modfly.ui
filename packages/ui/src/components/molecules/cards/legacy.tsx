@@ -21,7 +21,6 @@ export interface CardsLegacyProps {
 export const CardsLegacy: React.FC<CardsLegacyProps> = ({ cardsData }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState<boolean>(false);
-  const [hoveredButton, setHoveredButton] = useState<number | null>(null);
 
   const handleToggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -74,9 +73,7 @@ export const CardsLegacy: React.FC<CardsLegacyProps> = ({ cardsData }) => {
     }
   };
 
-  const getButtonImage = (tipo: number, isOpen: boolean, index: number) => {
-    const isHovered = hoveredButton === index;
-
+  const getButtonImage = (tipo: number, isOpen: boolean) => {
     if (tipo === 3) {
       if (isOpen) return openOrange;
       return closedOrange;
@@ -96,7 +93,7 @@ export const CardsLegacy: React.FC<CardsLegacyProps> = ({ cardsData }) => {
       <div className="flex md:flex-row flex-col flex-wrap gap-10 mb-10 justify-center relative max-w-[1200px] w-full">
         {cardsData.map(([nome, texto, imagemURL, tipo, textoExpandido], index) => {
           const colors = getColorClasses(tipo);
-          const ButtonImage = getButtonImage(tipo, openIndex === index, index);
+          const ButtonImage = getButtonImage(tipo, openIndex === index);
           return (
             <div
               key={index}
@@ -137,8 +134,7 @@ export const CardsLegacy: React.FC<CardsLegacyProps> = ({ cardsData }) => {
               <button
                 className={`flex items-center justify-center rounded-full w-[60px] h-[60px] focus:outline-none shadow-lg transition-all duration-300 -mt-[30px] relative z-10`}
                 onClick={() => handleToggle(index)}
-                onMouseEnter={() => setHoveredButton(index)}
-                onMouseLeave={() => setHoveredButton(null)}
+                aria-label={`${openIndex === index ? "Fechar" : "Abrir"}: ${nome}`}
                 aria-expanded={openIndex === index}
               >
                 <ButtonImage

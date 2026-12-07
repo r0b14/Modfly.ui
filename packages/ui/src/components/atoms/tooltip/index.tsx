@@ -1,4 +1,4 @@
-import React, { useState, ReactNode, useRef, useLayoutEffect, useEffect } from 'react';
+import React, { useState, ReactNode, useId, useRef, useLayoutEffect, useEffect } from 'react';
 
 export { TooltipLegacy } from './legacy';
 export type { TooltipLegacyProps } from './legacy';
@@ -38,7 +38,9 @@ export const Tooltip: React.FC<TooltipProps> = ({
   reference,
   showArrow = true,
 }) => {
+  const id = useId();
   const [isVisible, setIsVisible] = useState(false);
+  const [isBelow, setIsBelow] = useState(false);
   const [tooltipPosition, setTooltipPosition] = useState({ left: 0, top: 0, transform: '' });
   const [arrowPosition, setArrowPosition] = useState({ left: '50%' });
   const triggerRef = useRef<HTMLSpanElement>(null);
@@ -118,9 +120,11 @@ export const Tooltip: React.FC<TooltipProps> = ({
     }
 
     // Verificar se há espaço acima, senão mostrar abaixo
-    if (top < margin) {
-      top = trigger.bottom + spacing;
+    const below = top < margin;
+    if (below) {
+      top = trigger.bottom + arrowHeight + spacing;
     }
+    setIsBelow(below);
 
     // Garantir que não saia do topo ou fundo da viewport
     if (top + tooltipHeight > viewportHeight - margin) {
@@ -142,12 +146,17 @@ export const Tooltip: React.FC<TooltipProps> = ({
 
     const handleResize = () => calculatePosition();
     const handleScroll = () => calculatePosition();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsVisible(false);
+    };
 
     window.addEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('scroll', handleScroll, true);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', handleScroll, true);
     };
   }, [isVisible]);
@@ -173,11 +182,16 @@ export const Tooltip: React.FC<TooltipProps> = ({
             position: 'relative',
             zIndex: 10,
           }}
+          tabIndex={0}
+          aria-describedby={isVisible ? id : undefined}
           onMouseEnter={() => setIsVisible(true)}
           onMouseLeave={() => setIsVisible(false)}
+          onFocus={() => setIsVisible(true)}
+          onBlur={() => setIsVisible(false)}
         >
           {text}
           <svg
+            aria-hidden
             style={{
               position: 'absolute',
               left: 0,
@@ -188,7 +202,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             }}
           >
             <pattern
-              id="dotted-underline"
+              id={`${id}-underline`}
               x="0"
               y="0"
               width="8"
@@ -197,13 +211,15 @@ export const Tooltip: React.FC<TooltipProps> = ({
             >
               <circle cx="1.5" cy="1.5" r="1.5" fill="#285C93" />
             </pattern>
-            <rect x="0" y="0" width="100%" height="3" fill="url(#dotted-underline)" />
+            <rect x="0" y="0" width="100%" height="3" fill={`url(#${id}-underline)`} />
           </svg>
         </span>
 
         {isVisible && (
           <div
             ref={tooltipRef}
+            id={id}
+            role="tooltip"
             style={{
               position: 'fixed',
               zIndex: 50,
@@ -284,9 +300,9 @@ export const Tooltip: React.FC<TooltipProps> = ({
                 xmlns="http://www.w3.org/2000/svg"
                 style={{
                   position: 'absolute',
-                  bottom: `-${TAIL_OVERHANG}px`,
+                  [isBelow ? 'top' : 'bottom']: `-${TAIL_OVERHANG}px`,
                   left: arrowPosition.left,
-                  transform: 'translateX(-50%)',
+                  transform: `translateX(-50%)${isBelow ? ' rotate(180deg)' : ''}`,
                   zIndex: 51,
                 }}
                 aria-hidden

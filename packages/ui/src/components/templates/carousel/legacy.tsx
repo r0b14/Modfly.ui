@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 
 // Versão anterior ao redesign EDC (2026-07), mantida propositalmente ao lado do novo
 // Carousel: wrapper genérico sem estilo visual próprio, seta simples em preto.
-import arrowIcon from './assets/arrowLegacy.svg';
+import ArrowIcon from './assets/arrowLegacy.svg';
 
 export interface CarouselLegacyProps {
   items: Array<React.ReactNode>;
@@ -79,11 +79,11 @@ export const CarouselLegacy: React.FC<CarouselLegacyProps> = ({
       <div className="flex h-full text-justify justify-center items-center py-20 flex-col sm:flex-row w-full max-w-[1400px]">
         {/* Prev Arrow */}
         <button
-          onClick={prevSlide}
+          type="button" aria-label="Anterior" onClick={prevSlide}
           className="hidden sm:block p-4 focus:outline-none transition-transform hover:scale-125 disabled:opacity-30 disabled:cursor-not-allowed"
           disabled={slideNow === 0}
         >
-          <img src={arrowIcon} alt="Anterior" className="rotate-180 w-4 h-6" />
+          <ArrowIcon aria-hidden="true" className="rotate-180 w-4 h-6" />
         </button>
 
         {/* Carousel Items Container */}
@@ -112,20 +112,20 @@ export const CarouselLegacy: React.FC<CarouselLegacyProps> = ({
 
         {/* Next Arrow */}
         <button
-          onClick={nextSlide}
+          type="button" aria-label="Próximo" onClick={nextSlide}
           className="hidden sm:block p-4 focus:outline-none transition-transform hover:scale-125 disabled:opacity-30 disabled:cursor-not-allowed"
           disabled={slideNow === numberOfItems - 1}
         >
-          <img src={arrowIcon} alt="Próximo" className="w-4 h-6" />
+          <ArrowIcon aria-hidden="true" className="w-4 h-6" />
         </button>
 
         {/* Mobile Arrows */}
         <div className="flex sm:hidden w-full justify-between px-10 mt-8">
-          <button onClick={prevSlide} disabled={slideNow === 0}>
-            <img src={arrowIcon} alt="Anterior" className="rotate-180 w-4 h-6" />
+          <button type="button" aria-label="Anterior" onClick={prevSlide} disabled={slideNow === 0}>
+            <ArrowIcon aria-hidden="true" className="rotate-180 w-4 h-6" />
           </button>
-          <button onClick={nextSlide} disabled={slideNow === numberOfItems - 1}>
-            <img src={arrowIcon} alt="Próximo" className="w-4 h-6" />
+          <button type="button" aria-label="Próximo" onClick={nextSlide} disabled={slideNow === numberOfItems - 1}>
+            <ArrowIcon aria-hidden="true" className="w-4 h-6" />
           </button>
         </div>
       </div>

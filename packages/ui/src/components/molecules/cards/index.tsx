@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 
 export { CardsLegacy } from "./legacy";
 export type { CardsLegacyProps } from "./legacy";
@@ -56,6 +56,7 @@ export interface CardsProps {
 }
 
 export const Cards: React.FC<CardsProps> = ({ items }) => {
+  const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -100,11 +101,13 @@ export const Cards: React.FC<CardsProps> = ({ items }) => {
 
                 <button
                   type="button"
-                  className="relative flex justify-center pb-5 md:pb-6 cursor-pointer bg-transparent border-none w-full focus:outline-none"
+                  className="relative flex justify-center pb-5 md:pb-6 cursor-pointer bg-transparent border-none w-full focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white"
                   onClick={() => handleToggle(index)}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                   aria-expanded={isOpen}
+                  aria-controls={`${baseId}-${index}`}
+                  aria-label={`${isOpen ? "Fechar" : "Abrir"}: ${title}`}
                 >
                   <ButtonIcon
                     aria-hidden="true"
@@ -117,8 +120,9 @@ export const Cards: React.FC<CardsProps> = ({ items }) => {
 
               {/* Puxadinho */}
               <div
-                className="-mt-8 overflow-hidden transition-[max-height] duration-500 ease-in-out"
-                style={{ maxHeight: isOpen ? 600 : 0 }}
+                id={`${baseId}-${index}`}
+                className="-mt-8 overflow-hidden transition-[max-height,visibility] duration-500 ease-in-out"
+                style={{ maxHeight: isOpen ? 2000 : 0, visibility: isOpen ? "visible" : "hidden" }}
               >
                 <div
                   className="rounded-lg px-8 pb-4 pt-[44px] text-black text-[18px] md:text-[22px] leading-[1.5] text-center"

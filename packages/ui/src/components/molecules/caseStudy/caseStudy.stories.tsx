@@ -13,9 +13,9 @@ type Story = StoryObj<typeof CaseStudy>;
 export const Default: Story = {
   args: {
     title: "Estudo de Caso 1",
-    topBgImg: "https://via.placeholder.com/1200x100/3374C0/FFFFFF?text=Top+Background",
-    iconImg: "https://via.placeholder.com/100",
-    bottomBgImg: "https://via.placeholder.com/1200x400/E1EFFF/000000?text=Bottom+Background",
+    topBgImg: "https://placehold.co/1200x100/3374C0/FFFFFF?text=Top+Background",
+    iconImg: "https://placehold.co/100",
+    bottomBgImg: "https://placehold.co/1200x400/E1EFFF/000000?text=Bottom+Background",
     children: (
       <div>
         <p>Este é um exemplo de estudo de caso com conteúdo rico dentro.</p>

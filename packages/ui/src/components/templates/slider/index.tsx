@@ -75,18 +75,18 @@ export const Slider: React.FC<SliderProps> = ({
     }
   };
 
-  const arrows = getArrows();
+  const { left: LeftArrow, right: RightArrow } = getArrows();
 
   return (
     <div className="relative flex flex-col items-center w-full my-10 px-4 overflow-hidden">
       <div className="flex h-full items-center py-10 w-full max-w-[1400px]">
         {/* Left Arrow */}
         <button 
-          onClick={prevSlide}
+          type="button" aria-label="Anterior" onClick={prevSlide}
           disabled={slideNow === 0}
           className="hidden md:block p-4 transition-transform hover:scale-110 disabled:opacity-20"
         >
-          <img src={arrows.left} alt="Anterior" className="w-12 h-12" />
+          <LeftArrow aria-hidden="true" className="w-12 h-12" />
         </button>
 
         {/* Slides Container */}
@@ -110,21 +110,21 @@ export const Slider: React.FC<SliderProps> = ({
 
         {/* Right Arrow */}
         <button 
-          onClick={nextSlide}
+          type="button" aria-label="Próximo" onClick={nextSlide}
           disabled={slideNow === children.length - 1}
           className="hidden md:block p-4 transition-transform hover:scale-110 disabled:opacity-20"
         >
-          <img src={arrows.right} alt="Próximo" className="w-12 h-12" />
+          <RightArrow aria-hidden="true" className="w-12 h-12" />
         </button>
       </div>
 
       {/* Mobile Nav */}
       <div className="flex md:hidden w-full justify-between px-10 mb-6">
-        <button onClick={prevSlide} disabled={slideNow === 0}>
-          <img src={arrows.left} alt="Anterior" className="w-10 h-10" />
+        <button type="button" aria-label="Anterior" onClick={prevSlide} disabled={slideNow === 0}>
+          <LeftArrow aria-hidden="true" className="w-10 h-10" />
         </button>
-        <button onClick={nextSlide} disabled={slideNow === children.length - 1}>
-          <img src={arrows.right} alt="Próximo" className="w-10 h-10" />
+        <button type="button" aria-label="Próximo" onClick={nextSlide} disabled={slideNow === children.length - 1}>
+          <RightArrow aria-hidden="true" className="w-10 h-10" />
         </button>
       </div>
 
@@ -133,6 +133,9 @@ export const Slider: React.FC<SliderProps> = ({
         {children.map((_, index) => (
           <button
             key={index}
+            type="button"
+            aria-label={`Ir para slide ${index + 1}`}
+            aria-current={index === slideNow ? 'true' : undefined}
             onClick={() => goToSlide(index)}
             className="w-3 h-3 rounded-full transition-all"
             style={{ 

@@ -1,26 +1,25 @@
+// SVGs passam pelo SVGR (tsup, Storybook e Vitest): são componentes, nunca URLs.
 declare module "*.svg" {
-  import React = require("react");
-  export const ReactComponent: React.FC<React.SVGProps<SVGSVGElement>>;
-  const content: any;
-  export default content;
+  const Component: import("react").FC<import("react").SVGProps<SVGSVGElement>>;
+  export default Component;
 }
 
 declare module "*.png" {
-  const content: any;
-  export default content;
+  const src: string;
+  export default src;
 }
 
 declare module "*.jpg" {
-  const content: any;
-  export default content;
+  const src: string;
+  export default src;
 }
 
 declare module "*.jpeg" {
-  const content: any;
-  export default content;
+  const src: string;
+  export default src;
 }
 
 declare module "*.webp" {
-  const content: any;
-  export default content;
+  const src: string;
+  export default src;
 }

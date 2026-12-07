@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 // Assets
 import topBlue from "./assets/topBlue.svg";
@@ -14,21 +14,10 @@ export interface MiniCardProps {
 
 export const MiniCards: React.FC<MiniCardProps> = ({ cardsData }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [isMobile, setIsMobile] = useState<boolean>(false);
 
   const handleToggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const getTopImage = (tipo: number) => {
     return tipo === 1 ? topBlue : topGreen;
@@ -79,9 +68,10 @@ export const MiniCards: React.FC<MiniCardProps> = ({ cardsData }) => {
               </div>
 
               <button
-                className="absolute left-1/2 transform -translate-x-1/2 bottom-[-30px] focus:outline-none z-10 transition-transform hover:scale-110 active:scale-95"
+                className="absolute left-1/2 transform -translate-x-1/2 bottom-[-30px] rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-[#285C93] z-10 transition-transform hover:scale-110 active:scale-95"
                 onClick={() => handleToggle(index)}
                 aria-expanded={openIndex === index}
+                aria-label={`${openIndex === index ? "Fechar" : "Abrir"}: ${nome}`}
               >
                 <ButtonImage
                   aria-hidden="true"
@@ -92,7 +82,7 @@ export const MiniCards: React.FC<MiniCardProps> = ({ cardsData }) => {
 
             <div 
               className={`overflow-hidden transition-all duration-500 ease-in-out w-full ${
-                openIndex === index ? 'max-h-[500px] opacity-100 mt-10' : 'max-h-0 opacity-0 mt-0'
+                openIndex === index ? 'max-h-[500px] opacity-100 mt-10' : 'max-h-0 opacity-0 mt-0 invisible'
               }`}
             >
               <div className={`p-6 text-black ${getTextBackgroundColor(tipo)} shadow-md rounded-[20px] w-full text-center`}>

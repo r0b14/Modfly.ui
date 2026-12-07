@@ -1,6 +1,6 @@
 import React from 'react';
-import backButton from './assets/back.svg';
-import nextButton from './assets/next.svg';
+import BackButton from './assets/back.svg';
+import NextButton from './assets/next.svg';
 
 export interface PaginationProps {
   numberOfPages: number;
@@ -56,7 +56,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage === 1 && !onPrev}
         >
           <div className="bg-[#285C93] h-[50px] w-[50px] flex items-center justify-center rounded-full shrink-0">
-            <img src={backButton} alt="" className="w-6 h-6 mr-1" />
+            <BackButton aria-hidden="true" className="w-6 h-6 mr-1" />
           </div>
           <span>VOLTAR</span>
         </button>
@@ -67,6 +67,9 @@ export const Pagination: React.FC<PaginationProps> = ({
             {Array.from({ length: numberOfPages }, (_, i) => i + 1).map((page) => (
               <button
                 key={page}
+                type="button"
+                aria-label={`Página ${page}`}
+                aria-current={page === currentPage ? 'page' : undefined}
                 className={`w-[50px] h-[50px] rounded-full flex justify-center items-center text-lg font-bold transition-all shadow-sm ${
                   page === currentPage
                     ? 'bg-[#FFB861] text-[#285C93] border-[3px] border-[#285C93] scale-110'
@@ -88,7 +91,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         >
           <span>PRÓXIMO</span>
           <div className="bg-[#285C93] h-[50px] w-[50px] flex items-center justify-center rounded-full shrink-0">
-            <img src={nextButton} alt="" className="w-6 h-6 ml-1" />
+            <NextButton aria-hidden="true" className="w-6 h-6 ml-1" />
           </div>
         </button>
       </div>

@@ -14,7 +14,7 @@ export const Default: Story = {
   args: {
     title: "Título do bloco",
     text: "Texto ao lado da imagem, com borda colorida à esquerda em telas pequenas.",
-    imageSrc: "https://via.placeholder.com/100x100",
+    imageSrc: "https://placehold.co/100x100",
     borderColor: "#549d90",
   },
 };
@@ -24,7 +24,7 @@ export const AlinhadoAoTopo: Story = {
   args: {
     title: "Alinhamento items-start",
     text: "Quando o texto é mais alto que a imagem, alinhar ao topo evita espaço estranho.",
-    imageSrc: "https://via.placeholder.com/100x140",
+    imageSrc: "https://placehold.co/100x140",
     align: "items-start",
   },
 };

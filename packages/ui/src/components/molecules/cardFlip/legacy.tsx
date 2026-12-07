@@ -33,7 +33,7 @@ export const CardFlipLegacy: React.FC<CardFlipLegacyProps> = ({ cardFlipData }) 
     <div className="flex flex-col items-center px-4 w-full my-10">
       <div className="flex md:flex-row flex-col flex-wrap gap-10 mb-10 justify-center relative max-w-[900px] w-full">
         {cardFlipData.map(
-          ([nome, texto, imagemURL, tipo, textoExpandido], index) => {
+          ([nome, , imagemURL, tipo, textoExpandido], index) => {
             const isFlipped = flippedIndex === index;
             const isHovered = hoveredIndex === index;
             const frontBgColor = getFrontBgColor(tipo);
