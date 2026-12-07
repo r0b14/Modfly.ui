@@ -1,0 +1,14 @@
+# Acrescentar a /etc/caddy/routes/robson.caddy depois de apontar o DNS.
+www.modfly.design {
+	redir https://modfly.design{uri} permanent
+}
+
+modfly.design {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:12310
+}
+
+storybook.modfly.design {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:12311
+}
