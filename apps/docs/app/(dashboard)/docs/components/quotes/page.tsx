@@ -2,6 +2,7 @@ import { DocCodeBlock } from "@/components/docs/DocCodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { Pager } from "@/components/docs/Pager";
 import { RightToc } from "@/components/docs/RightToc";
+import { Lang } from "@/lib/i18n";
 
 import type { Metadata } from "next";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs/components/quotes" },
 };
 
-const TOC_ENTRIES = [
+const PT_TOC = [
   { id: "visao-geral", label: "Visão geral" },
   { id: "preview", label: "Visualização" },
   { id: "props", label: "Propriedades" },
@@ -21,7 +22,20 @@ const TOC_ENTRIES = [
   { id: "acessibilidade", label: "Acessibilidade", level: 3 as const },
 ];
 
+const EN_TOC = [
+  { id: "overview", label: "Overview" },
+  { id: "preview", label: "Preview" },
+  { id: "props", label: "Props" },
+  { id: "usage", label: "Usage" },
+  { id: "variants", label: "Variants" },
+  { id: "accessibility", label: "Accessibility", level: 3 as const },
+];
+
 export default function QuotesPage() {
+  return <Lang pt={<PtContent />} en={<EnContent />} />;
+}
+
+function PtContent() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
       <div className="min-w-0 px-4 sm:px-6 lg:px-10">
@@ -86,7 +100,7 @@ export default function QuotesPage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · Quotes / blue
+                  Prévia · Quotes / blue
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   molécula
@@ -106,7 +120,7 @@ export default function QuotesPage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · QuotesLegacy / blue
+                  Prévia · QuotesLegacy / blue
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   molécula
@@ -274,7 +288,266 @@ export default function QuotesPage() {
         </article>
       </div>
 
-      <RightToc entries={TOC_ENTRIES} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
+      <RightToc entries={PT_TOC} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
+    </div>
+  );
+}
+
+function EnContent() {
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
+        <header className="doc-head">
+          <div className="doc-cat">Molecules · Reference</div>
+          <h1 className="doc-title">
+            Quotes<i>.</i>
+          </h1>
+          <p className="doc-lead">
+            Quote block with a colored quotation-mark icon, across two generations:{" "}
+            <strong>Quotes</strong>, featuring the redesigned quotes in five colors, and{" "}
+            <strong>QuotesLegacy</strong>, the previous version in four color schemes.
+          </p>
+          <div className="doc-meta">
+            <div className="doc-meta-item">Package <b>@modfly/ui</b></div>
+            <div className="doc-meta-item">Category <b>molecule</b></div>
+            <div className="doc-meta-item">Exports <b>2</b></div>
+            <div className="doc-meta-item">Status <b style={{ color: "var(--green)" }}>stable</b></div>
+          </div>
+        </header>
+
+        <article className="doc-prose">
+          <section id="overview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#overview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">01 · Context</span>
+              Overview
+            </h2>
+            <p className="doc-p">
+              Both render a quotation-mark icon beside the <code>children</code> text, with color
+              controlled by <code>colorScheme</code> and block width configurable via{" "}
+              <code>width</code> (percentage). The new <code>Quotes</code> uses the redesigned
+              quotation marks (<code>purple</code>, <code>blue</code>, <code>yellow</code>,{" "}
+              <code>orange</code>, <code>beige</code>); <code>QuotesLegacy</code> preserves the
+              previous artwork and colors (<code>blue</code>, <code>green</code>,{" "}
+              <code>orange</code>, <code>pink</code>).
+            </p>
+            <Callout variant="info" label="When to use">
+              <p>
+                Prefer the new <code>Quotes</code> in new modules; use <code>QuotesLegacy</code>{" "}
+                for visual consistency with previously published modules. For a quote with author
+                attribution and a book icon, see <code>Citation</code>; for a neutral shadowed card,
+                see <code>QuoteText</code>.
+              </p>
+            </Callout>
+            <Callout variant="tip" label="Prop renamed in migration">
+              <p>
+                In <code>curso-template</code>, the prop was named <code>type</code>. Renamed to{" "}
+                <code>colorScheme</code> — the same convention already used in{" "}
+                <code>ButtonLink</code> and <code>Citation</code> for props that only switch colors,
+                reserving <code>variant</code> for structural changes.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="preview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#preview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">02 · Demo</span>
+              Preview
+            </h2>
+            <p className="doc-p">The new design:</p>
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · Quotes / blue
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  molecule
+                </span>
+              </div>
+              <div className="p-10 bg-white flex justify-center">
+                <QuotesNewPreview colorScheme="blue">
+                  Education does not transform the world. Education changes people. People change the world.
+                </QuotesNewPreview>
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ <span className="text-[var(--ink-2)]">&lt;Quotes /&gt;</span> — props: colorScheme, width, children
+              </div>
+            </div>
+
+            <p className="doc-p">The legacy version:</p>
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · QuotesLegacy / blue
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  molecule
+                </span>
+              </div>
+              <div className="p-10 bg-white flex justify-center">
+                <QuotesLegacyPreview colorScheme="blue">
+                  Education does not transform the world. Education changes people. People change the world.
+                </QuotesLegacyPreview>
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ <span className="text-[var(--ink-2)]">&lt;QuotesLegacy /&gt;</span> — props: colorScheme, width, children
+              </div>
+            </div>
+          </section>
+
+          <section id="props">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#props" aria-hidden="true">#</a>
+              <span className="doc-h2-num">03 · API</span>
+              Props
+            </h2>
+            <p className="doc-p">
+              Both versions share the same API — only the accepted color set in{" "}
+              <code>colorScheme</code> differs:
+            </p>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>children</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Quote text</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>colorScheme</span></td>
+                    <td>
+                      <span className="mono" style={{ fontSize: "12.5px" }}>
+                        Quotes: &quot;purple&quot; | &quot;blue&quot; | &quot;yellow&quot; | &quot;orange&quot; | &quot;beige&quot;
+                        <br />
+                        QuotesLegacy: &quot;blue&quot; | &quot;green&quot; | &quot;orange&quot; | &quot;pink&quot;
+                      </span>
+                    </td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>&quot;blue&quot;</span></td>
+                    <td>Quotation-mark icon color</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>width</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>number</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>100</span></td>
+                    <td>Block width as a percentage</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="usage">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#usage" aria-hidden="true">#</a>
+              <span className="doc-h2-num">04 · Examples</span>
+              Usage
+            </h2>
+            <DocCodeBlock
+              filename="Unit01.tsx"
+              raw={`import { Quotes, QuotesLegacy } from '@modfly/ui'\n\nexport function Lesson01() {\n  return (\n    <>\n      <Quotes colorScheme="purple">\n        If education alone does not transform society, neither can society change without it.\n      </Quotes>\n\n      <QuotesLegacy colorScheme="green">\n        Teaching is not transferring knowledge.\n      </QuotesLegacy>\n    </>\n  )\n}`}
+            >
+              <pre style={{ margin: 0 }}>
+                <span className="tok-key">import</span>{" "}{"{ "}
+                <span className="tok-tag">Quotes</span>,{" "}
+                <span className="tok-tag">QuotesLegacy</span>
+                {" }"}{" "}
+                <span className="tok-key">from</span>{" "}
+                <span className="tok-str">&apos;@modfly/ui&apos;</span>
+                {"\n\n"}
+                <span className="tok-key">export function</span>{" "}
+                <span className="tok-fn">Lesson01</span>() {"{"}
+                {"\n"}
+                {"  "}<span className="tok-key">return</span> ({"\n"}
+                {"    "}&lt;&gt;{"\n"}
+                {"      "}&lt;<span className="tok-tag">Quotes</span>{" "}
+                <span className="tok-attr">colorScheme</span>=<span className="tok-str">&quot;purple&quot;</span>&gt;{"\n"}
+                {"        "}If education alone does not transform society, neither can society change without it.{"\n"}
+                {"      "}&lt;/<span className="tok-tag">Quotes</span>&gt;{"\n\n"}
+                {"      "}&lt;<span className="tok-tag">QuotesLegacy</span>{" "}
+                <span className="tok-attr">colorScheme</span>=<span className="tok-str">&quot;green&quot;</span>&gt;{"\n"}
+                {"        "}Teaching is not transferring knowledge.{"\n"}
+                {"      "}&lt;/<span className="tok-tag">QuotesLegacy</span>&gt;{"\n"}
+                {"    "}&lt;/&gt;{"\n"}
+                {"  "}){"\n"}
+                {"}"}
+              </pre>
+            </DocCodeBlock>
+          </section>
+
+          <section id="variants">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#variants" aria-hidden="true">#</a>
+              <span className="doc-h2-num">05 · Variations</span>
+              Variants
+            </h2>
+            <p className="doc-p">The five colors of the new design:</p>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-5 my-7">
+              <QuoteVariantCard label="purple" dot="#6D2B63">
+                <QuotesNewPreview colorScheme="purple" small>Education changes people.</QuotesNewPreview>
+              </QuoteVariantCard>
+              <QuoteVariantCard label="blue" dot="#307490">
+                <QuotesNewPreview colorScheme="blue" small>People change the world.</QuotesNewPreview>
+              </QuoteVariantCard>
+              <QuoteVariantCard label="yellow" dot="#FEC54F">
+                <QuotesNewPreview colorScheme="yellow" small>Teaching is building.</QuotesNewPreview>
+              </QuoteVariantCard>
+              <QuoteVariantCard label="orange" dot="#E16C55">
+                <QuotesNewPreview colorScheme="orange" small>No knowledge is greater or lesser.</QuotesNewPreview>
+              </QuoteVariantCard>
+              <QuoteVariantCard label="beige" dot="#E0AF42">
+                <QuotesNewPreview colorScheme="beige" small>There are different kinds of knowledge.</QuotesNewPreview>
+              </QuoteVariantCard>
+            </div>
+
+            <p className="doc-p">And the colors of the legacy version:</p>
+            <div className="grid grid-cols-3 gap-5 my-7">
+              <QuoteVariantCard label="green" dot="#4E9236">
+                <QuotesLegacyPreview colorScheme="green" small>
+                  Teaching is not transferring, it is building.
+                </QuotesLegacyPreview>
+              </QuoteVariantCard>
+              <QuoteVariantCard label="orange" dot="#EC803D">
+                <QuotesLegacyPreview colorScheme="orange" small>
+                  There is no greater or lesser knowledge.
+                </QuotesLegacyPreview>
+              </QuoteVariantCard>
+              <QuoteVariantCard label="pink" dot="#C6469C">
+                <QuotesLegacyPreview colorScheme="pink" small>
+                  There are different kinds of knowledge.
+                </QuotesLegacyPreview>
+              </QuoteVariantCard>
+            </div>
+
+            <h3 id="accessibility" className="doc-h3" style={{ scrollMarginTop: "88px" }}>
+              Accessibility
+            </h3>
+            <ul className="prose-ul">
+              <li className="prose-li">The quotation-mark icon is decorative (<code>aria-hidden</code>) in both versions.</li>
+            </ul>
+          </section>
+
+          <hr className="doc-hr" />
+
+          <Pager
+            prev={{ href: "/docs/components/questionreflect", label: "Previous", title: "QuestionReflect" }}
+            next={{ href: "/docs/components/referencemodal", label: "Next", title: "ReferenceModal" }}
+          />
+
+          <footer className="pg-foot">
+            <span>Last updated <b style={{ color: "var(--ink-2)" }}>Jul 25, 2026</b></span>
+            <a href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/molecules/quotes" target="_blank" rel="noopener noreferrer">View source ↗</a>
+            <a href="https://github.com/r0b14/Modfly.ui/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+            <span className="right">© Modfly UI · MIT</span>
+          </footer>
+        </article>
+      </div>
+
+      <RightToc entries={EN_TOC} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
     </div>
   );
 }

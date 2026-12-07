@@ -2,6 +2,7 @@ import { DocCodeBlock } from "@/components/docs/DocCodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { Pager } from "@/components/docs/Pager";
 import { RightToc } from "@/components/docs/RightToc";
+import { Lang } from "@/lib/i18n";
 
 import type { Metadata } from "next";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs/components/quotetext" },
 };
 
-const TOC_ENTRIES = [
+const PT_TOC = [
   { id: "visao-geral", label: "Visão geral" },
   { id: "preview", label: "Visualização" },
   { id: "props", label: "Propriedades" },
@@ -20,7 +21,20 @@ const TOC_ENTRIES = [
   { id: "acessibilidade", label: "Acessibilidade", level: 3 as const },
 ];
 
+const EN_TOC = [
+  { id: "overview", label: "Overview" },
+  { id: "preview", label: "Preview" },
+  { id: "props", label: "Props" },
+  { id: "usage", label: "Usage" },
+  { id: "variants", label: "Variants" },
+  { id: "accessibility", label: "Accessibility", level: 3 as const },
+];
+
 export default function QuoteTextPage() {
+  return <Lang pt={<PtContent />} en={<EnContent />} />;
+}
+
+function PtContent() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
       <div className="min-w-0 px-4 sm:px-6 lg:px-10">
@@ -71,7 +85,7 @@ export default function QuoteTextPage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · QuoteText / Default
+                  Prévia · QuoteText / Default
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   molécula
@@ -212,7 +226,204 @@ export default function QuoteTextPage() {
         </article>
       </div>
 
-      <RightToc entries={TOC_ENTRIES} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
+      <RightToc entries={PT_TOC} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
+    </div>
+  );
+}
+
+function EnContent() {
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
+        <header className="doc-head">
+          <div className="doc-cat">Molecules · Reference</div>
+          <h1 className="doc-title">
+            QuoteText<i>.</i>
+          </h1>
+          <p className="doc-lead">
+            Simple quote block with a quotation-mark icon and soft shadow — without author
+            attribution or book icon, for highlighted excerpts within body text.
+          </p>
+          <div className="doc-meta">
+            <div className="doc-meta-item">Package <b>@modfly/ui</b></div>
+            <div className="doc-meta-item">Category <b>molecule</b></div>
+            <div className="doc-meta-item">Props <b>4</b></div>
+            <div className="doc-meta-item">Status <b style={{ color: "var(--green)" }}>stable</b></div>
+          </div>
+        </header>
+
+        <article className="doc-prose">
+          <section id="overview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#overview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">01 · Context</span>
+              Overview
+            </h2>
+            <p className="doc-p">
+              <code>QuoteText</code> is the simplest quote block in the library: a white card with
+              a soft shadow, a quotation-mark icon on the left (or above, on mobile), and the text
+              passed via <code>children</code>. It has no color variants.
+            </p>
+            <Callout variant="info" label="When to use">
+              <p>
+                Use to highlight a phrase without needing author attribution. For quotes with an
+                author, use <code>Citation</code>. For indented blocks with a colored background, use{" "}
+                <code>IndentCitation</code>.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="preview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#preview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">02 · Demo</span>
+              Preview
+            </h2>
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · QuoteText / Default
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  molecule
+                </span>
+              </div>
+              <div className="p-10 bg-white">
+                <QuoteTextPreview>
+                  Education is a process of living and not a preparation for future living.
+                </QuoteTextPreview>
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ <span className="text-[var(--ink-2)]">&lt;QuoteText /&gt;</span> — props: children, specText, quoteAlign, fullScreen
+              </div>
+            </div>
+          </section>
+
+          <section id="props">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#props" aria-hidden="true">#</a>
+              <span className="doc-h2-num">03 · API</span>
+              Props
+            </h2>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>children</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Quote text (required)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>specText</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Sets the <code>id</code> of the text element, useful for anchor navigation</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>quoteAlign</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>&quot;center&quot;</span></td>
+                    <td>Becomes the suffix of the flex container&apos;s Tailwind <code>items-*</code> class</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>fullScreen</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>boolean</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>false</span></td>
+                    <td>When true, the block spans 100% width instead of 80%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <Callout variant="warn" label="quoteAlign is not a typed union">
+              <p>
+                <code>quoteAlign</code> is typed as a free-form <code>string</code>, though only
+                Tailwind alignment values (<code>&quot;center&quot;</code>,{" "}
+                <code>&quot;start&quot;</code>, <code>&quot;end&quot;</code>) make sense. Worth
+                considering narrowing it to a union type in a future revision.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="usage">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#usage" aria-hidden="true">#</a>
+              <span className="doc-h2-num">04 · Examples</span>
+              Usage
+            </h2>
+            <DocCodeBlock
+              filename="Unit01.tsx"
+              raw={`import { QuoteText } from '@modfly/ui'\n\nexport function Lesson01() {\n  return (\n    <QuoteText specText="quote-1">\n      Education is a process of living and not a preparation for future living.\n    </QuoteText>\n  )\n}`}
+            >
+              <pre style={{ margin: 0 }}>
+                <span className="tok-key">import</span>{" "}{"{ "}
+                <span className="tok-tag">QuoteText</span>
+                {" }"}{" "}
+                <span className="tok-key">from</span>{" "}
+                <span className="tok-str">&apos;@modfly/ui&apos;</span>
+                {"\n\n"}
+                <span className="tok-key">export function</span>{" "}
+                <span className="tok-fn">Lesson01</span>() {"{"}
+                {"\n"}
+                {"  "}<span className="tok-key">return</span> ({"\n"}
+                {"    "}&lt;<span className="tok-tag">QuoteText</span>{" "}
+                <span className="tok-attr">specText</span>=<span className="tok-str">&quot;quote-1&quot;</span>&gt;{"\n"}
+                {"      "}Education is a process of living and not a preparation for future living.{"\n"}
+                {"    "}&lt;/<span className="tok-tag">QuoteText</span>&gt;{"\n"}
+                {"  "}){"\n"}
+                {"}"}
+              </pre>
+            </DocCodeBlock>
+          </section>
+
+          <section id="variants">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#variants" aria-hidden="true">#</a>
+              <span className="doc-h2-num">05 · Variations</span>
+              Variants
+            </h2>
+            <p className="doc-p">
+              With <code>fullScreen</code>, the block spans the full available width instead of 80%:
+            </p>
+            <div className="my-7">
+              <QuoteTextPreview fullScreen>
+                With fullScreen enabled, the card stretches to fill the entire container.
+              </QuoteTextPreview>
+            </div>
+
+            <h3 id="accessibility" className="doc-h3" style={{ scrollMarginTop: "88px" }}>
+              Accessibility
+            </h3>
+            <ul className="prose-ul">
+              <li className="prose-li">The quotation-mark icon is purely decorative.</li>
+              <li className="prose-li">
+                The text lives inside a <code>&lt;div&gt;</code> with an optional <code>id</code> —
+                for quote semantics, consider wrapping the content in a{" "}
+                <code>&lt;blockquote&gt;</code> when using the component.
+              </li>
+            </ul>
+          </section>
+
+          <hr className="doc-hr" />
+
+          <Pager
+            prev={{ href: "/docs/components/cardflip", label: "Previous", title: "CardFlip" }}
+            next={{ href: "/docs/components/figure", label: "Next", title: "Figure" }}
+          />
+
+          <footer className="pg-foot">
+            <span>Last updated <b style={{ color: "var(--ink-2)" }}>Jul 23, 2026</b></span>
+            <a href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/molecules/quoteText" target="_blank" rel="noopener noreferrer">View source ↗</a>
+            <a href="https://github.com/r0b14/Modfly.ui/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+            <span className="right">© Modfly UI · MIT</span>
+          </footer>
+        </article>
+      </div>
+
+      <RightToc entries={EN_TOC} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
     </div>
   );
 }

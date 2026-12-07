@@ -2,15 +2,16 @@
 // Fonte para sitemap.xml e metadata por página — manter em sincronia com o Sidebar.
 
 export const GETTING_STARTED_STEPS = [
-  { slug: "introduction", title: "Introduction" },
-  { slug: "installation", title: "Installation" },
-  { slug: "tailwind-setup", title: "Tailwind setup" },
-  { slug: "theming", title: "Theming" },
+  { slug: "introduction", title: "Introduction", titlePt: "Introdução" },
+  { slug: "installation", title: "Installation", titlePt: "Instalação" },
+  { slug: "tailwind-setup", title: "Tailwind setup", titlePt: "Configuração do Tailwind" },
+  { slug: "theming", title: "Theming", titlePt: "Temas" },
 ] as const;
 
 export const COMPONENT_SECTIONS = [
   {
     title: "Atoms",
+    titlePt: "Átomos",
     items: [
       "ButtonLink",
       "ButtonPdfDownload",
@@ -26,6 +27,7 @@ export const COMPONENT_SECTIONS = [
   },
   {
     title: "Molecules",
+    titlePt: "Moléculas",
     items: [
       "Cards",
       "CardFlip",
@@ -45,6 +47,7 @@ export const COMPONENT_SECTIONS = [
   },
   {
     title: "Organisms",
+    titlePt: "Organismos",
     items: [
       "Accordion",
       "StarList",
@@ -56,6 +59,7 @@ export const COMPONENT_SECTIONS = [
   },
   {
     title: "Templates",
+    titlePt: "Templates",
     items: [
       "Carousel",
       "Slider",
@@ -73,6 +77,7 @@ export interface ComponentRoute {
   name: string;
   slug: string;
   section: string;
+  sectionPt: string;
 }
 
 export const ALL_COMPONENTS: ComponentRoute[] = COMPONENT_SECTIONS.flatMap(
@@ -81,6 +86,7 @@ export const ALL_COMPONENTS: ComponentRoute[] = COMPONENT_SECTIONS.flatMap(
       name,
       slug: name.toLowerCase(),
       section: section.title,
+      sectionPt: section.titlePt,
     })),
 );
 

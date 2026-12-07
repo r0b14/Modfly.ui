@@ -3,21 +3,48 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage, type Locale } from "@/lib/i18n";
+import { findComponentBySlug, GETTING_STARTED_STEPS } from "@/lib/routes";
 
-function buildBreadcrumb(pathname: string) {
+function buildBreadcrumb(pathname: string, locale: Locale) {
+  const isPt = locale === "pt-BR";
   const parts = pathname.replace(/^\/docs\/?/, "").split("/").filter(Boolean);
-  if (parts.length === 0) return [{ label: "OVERVIEW", bold: true }];
+  if (parts.length === 0) {
+    return [{ label: isPt ? "VISÃO GERAL" : "OVERVIEW", bold: true }];
+  }
 
-  const section = parts[0]
-    .split("-")
-    .map((w) => w[0].toUpperCase() + w.slice(1))
-    .join(" ");
-  const page = parts[1]
-    ? parts[1]
-        .split("-")
-        .map((w) => w[0].toUpperCase() + w.slice(1))
-        .join(" ")
-    : null;
+  if (parts[0] === "getting-started") {
+    const step = parts[1]
+      ? GETTING_STARTED_STEPS.find((s) => s.slug === parts[1])
+      : undefined;
+    const sectionLabel = isPt ? "PRIMEIROS PASSOS" : "GETTING STARTED";
+    const pageLabel = step
+      ? isPt
+        ? step.titlePt
+        : step.title
+      : parts[1]
+        ? parts[1].replace(/-/g, " ")
+        : null;
+
+    return [
+      { label: sectionLabel, bold: !pageLabel },
+      ...(pageLabel ? [{ label: pageLabel, bold: true }] : []),
+    ];
+  }
+
+  if (parts[0] === "components") {
+    const comp = parts[1] ? findComponentBySlug(parts[1]) : undefined;
+    const sectionLabel = isPt ? "COMPONENTES" : "COMPONENTS";
+    const pageLabel = comp ? comp.name : parts[1] ?? null;
+
+    return [
+      { label: sectionLabel, bold: !pageLabel },
+      ...(pageLabel ? [{ label: pageLabel, bold: true }] : []),
+    ];
+  }
+
+  const section = parts[0].replace(/-/g, " ");
+  const page = parts[1] ? parts[1].replace(/-/g, " ") : null;
 
   return [
     { label: section, bold: !page },
@@ -28,7 +55,8 @@ function buildBreadcrumb(pathname: string) {
 export function Topbar() {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const crumbs = buildBreadcrumb(pathname);
+  const { locale, isPt, toggleLocale } = useLanguage();
+  const crumbs = buildBreadcrumb(pathname, locale);
 
   useEffect(() => {
     const el = ref.current;
@@ -37,10 +65,13 @@ export function Topbar() {
   }, []);
 
   return (
-    <div ref={ref} className="flex items-center gap-3 sm:gap-4 py-4 px-4 sm:px-6 lg:px-14 border-b border-rule bg-[var(--bg)] sticky top-0 z-10 backdrop-blur-md topbar">
+    <div
+      ref={ref}
+      className="flex items-center gap-3 sm:gap-4 py-4 px-4 sm:px-6 lg:px-14 border-b border-rule bg-[var(--bg)] sticky top-0 z-10 backdrop-blur-md topbar"
+    >
       <label
         htmlFor="nav-toggle"
-        aria-label="Abrir menu de navegação"
+        aria-label={isPt ? "Abrir menu de navegação" : "Open navigation menu"}
         className="lg:hidden shrink-0 w-8 h-8 grid place-items-center border border-rule-strong rounded-[6px] cursor-pointer text-[var(--ink)]"
       >
         ☰
@@ -58,7 +89,7 @@ export function Topbar() {
           </React.Fragment>
         ))}
       </div>
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-2 shrink-0">
         <span className="hidden md:inline-flex font-jetbrains text-[11px] py-[5px] px-[10px] rounded-full border border-rule bg-[var(--paper)] text-[var(--ink-2)] items-center gap-1.5 mono">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
           npm · @modfly/ui · v0.1.0
@@ -76,8 +107,38 @@ export function Topbar() {
           href="/docs/getting-started/introduction"
           className="hidden sm:inline-block font-geist text-[13px] font-medium py-[7px] px-3.5 rounded-[6px] border border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)] cursor-pointer no-underline hover:opacity-90 transition-opacity"
         >
-          Get Started
+          {isPt ? "Começar" : "Get Started"}
         </Link>
+        <button
+          type="button"
+          onClick={toggleLocale}
+          aria-label={
+            isPt
+              ? "Alternar idioma para Inglês"
+              : "Switch language to Portuguese (PT-BR)"
+          }
+          title={isPt ? "Mudar idioma para Inglês (EN)" : "Switch language to Português (PT-BR)"}
+          className="inline-flex items-center font-jetbrains text-[11px] font-medium p-[3px] rounded-[6px] border border-rule-strong bg-[var(--paper)] text-[var(--ink)] cursor-pointer hover:border-[var(--ink)] transition-colors mono"
+        >
+          <span
+            className={`px-2 py-[5px] rounded-[4px] leading-none transition-colors ${
+              isPt
+                ? "bg-[var(--ink)] text-[var(--bg)]"
+                : "text-[var(--muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            PT-BR
+          </span>
+          <span
+            className={`px-2 py-[5px] rounded-[4px] leading-none transition-colors ${
+              !isPt
+                ? "bg-[var(--ink)] text-[var(--bg)]"
+                : "text-[var(--muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            EN
+          </span>
+        </button>
       </div>
     </div>
   );

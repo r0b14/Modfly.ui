@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 
 interface DocCodeBlockProps {
   filename?: string;
@@ -11,6 +12,7 @@ interface DocCodeBlockProps {
 export function DocCodeBlock({ filename, children, raw }: DocCodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const blockRef = useRef<HTMLDivElement>(null);
+  const { isPt } = useLanguage();
 
   function handleCopy() {
     navigator.clipboard.writeText(raw).then(() => {
@@ -28,6 +30,14 @@ export function DocCodeBlock({ filename, children, raw }: DocCodeBlockProps) {
     el.style.setProperty("--mx", `${x}%`);
     el.style.setProperty("--my", `${y}%`);
   }
+
+  const copyLabel = isPt
+    ? copied
+      ? "COPIADO"
+      : "COPIAR"
+    : copied
+      ? "COPIED"
+      : "COPY";
 
   return (
     <div className="code-block">
@@ -47,9 +57,9 @@ export function DocCodeBlock({ filename, children, raw }: DocCodeBlockProps) {
       <button
         className={`code-copy${copied ? " copied" : ""}`}
         onClick={handleCopy}
-        aria-label="Copy code"
+        aria-label={isPt ? "Copiar código" : "Copy code"}
       >
-        {copied ? "COPIED" : "COPY"}
+        {copyLabel}
       </button>
     </div>
   );

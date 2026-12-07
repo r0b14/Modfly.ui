@@ -2,6 +2,7 @@ import { DocCodeBlock } from "@/components/docs/DocCodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { Pager } from "@/components/docs/Pager";
 import { RightToc } from "@/components/docs/RightToc";
+import { Lang } from "@/lib/i18n";
 
 import type { Metadata } from "next";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs/components/citation" },
 };
 
-const TOC_ENTRIES = [
+const TOC_ENTRIES_PT = [
   { id: "visao-geral", label: "Visão geral" },
   { id: "preview", label: "Visualização" },
   { id: "props", label: "Propriedades" },
@@ -20,7 +21,20 @@ const TOC_ENTRIES = [
   { id: "acessibilidade", label: "Acessibilidade", level: 3 as const },
 ];
 
+const TOC_ENTRIES_EN = [
+  { id: "overview", label: "Overview" },
+  { id: "preview", label: "Preview" },
+  { id: "props", label: "Props" },
+  { id: "usage", label: "Usage" },
+  { id: "variants", label: "Variants" },
+  { id: "accessibility", label: "Accessibility", level: 3 as const },
+];
+
 export default function CitationPage() {
+  return <Lang pt={<PtContent />} en={<EnContent />} />;
+}
+
+function PtContent() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
       <div className="min-w-0 px-4 sm:px-6 lg:px-10">
@@ -62,7 +76,7 @@ export default function CitationPage() {
             <p className="doc-p">
               O <code>Citation</code> nasceu para dar voz a referências dentro de um
               módulo de e-learning. A iconografia do livro comunica imediatamente
-              "isso é uma fonte" sem quebrar o ritmo visual da página.
+              &quot;isso é uma fonte&quot; sem quebrar o ritmo visual da página.
             </p>
             <p className="doc-p">
               O componente usa <code>bookGreen.svg</code> como asset padrão —
@@ -98,7 +112,7 @@ export default function CitationPage() {
               {/* Barra do preview */}
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · Citation / Default
+                  Prévia · Citation / Default
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   molécula
@@ -123,7 +137,7 @@ export default function CitationPage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · Citation / sem título
+                  Prévia · Citation / sem título
                 </span>
               </div>
               <div className="p-10 bg-white">
@@ -338,7 +352,7 @@ export default function CitationPage() {
             </p>
             <ul className="prose-ul">
               <li className="prose-li">
-                A imagem do livro deve ter <code>alt=""</code> para ser ignorada
+                A imagem do livro deve ter <code>alt=&quot;&quot;</code> para ser ignorada
                 por leitores de tela (ou o texto do título, como está atualmente).
               </li>
               <li className="prose-li">
@@ -400,7 +414,395 @@ export default function CitationPage() {
       </div>
 
       <RightToc
-        entries={TOC_ENTRIES}
+        entries={TOC_ENTRIES_PT}
+        readTime="~4 min"
+        editHref="https://github.com/r0b14/Modfly.ui"
+      />
+    </div>
+  );
+}
+
+function EnContent() {
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
+        {/* Header */}
+        <header className="doc-head">
+          <div className="doc-cat">Molecules · Reference</div>
+          <h1 className="doc-title">
+            Citation<i>.</i>
+          </h1>
+          <p className="doc-lead">
+            Editorial quote block with a book icon and author attribution. Ideal
+            for highlighting memorable quotes, thinkers, and bibliographic
+            references inside a learning module flow.
+          </p>
+          <div className="doc-meta">
+            <div className="doc-meta-item">
+              Package <b>@modfly/ui</b>
+            </div>
+            <div className="doc-meta-item">
+              Category <b>molecule</b>
+            </div>
+            <div className="doc-meta-item">
+              Props <b>4</b>
+            </div>
+            <div className="doc-meta-item">
+              Status <b style={{ color: "var(--green)" }}>stable</b>
+            </div>
+          </div>
+        </header>
+
+        <article className="doc-prose">
+          {/* 01 — Overview */}
+          <section id="overview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#overview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">01 · Context</span>
+              Overview
+            </h2>
+            <p className="doc-p">
+              <code>Citation</code> was created to give voice to references inside
+              an e-learning module. The book iconography immediately communicates
+              &quot;this is a source&quot; without breaking the visual rhythm of the page.
+            </p>
+            <p className="doc-p">
+              The component uses <code>bookGreen.svg</code> as its default asset —
+              a pair of open books drawn in dark green. For the yellow variant
+              (<code>bookYellow.png</code>), the asset is still being migrated to
+              SVG; until then, the green default covers most contexts.
+            </p>
+
+            <Callout variant="info" label="When to use">
+              <p>
+                Use <code>Citation</code> for single-author quotes with clear
+                attribution. For indented blocks with a colored background, use{" "}
+                <code>IndentCitation</code>. For quotes without an icon, use{" "}
+                <code>QuoteText</code>.
+              </p>
+            </Callout>
+          </section>
+
+          {/* 02 — Preview */}
+          <section id="preview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#preview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">02 · Demo</span>
+              Preview
+            </h2>
+            <p className="doc-p">
+              Below is the component rendered with the default values from the{" "}
+              <code>Default</code> story:
+            </p>
+
+            {/* Preview box */}
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              {/* Preview header bar */}
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · Citation / Default
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  molecule
+                </span>
+              </div>
+
+              {/* Inline rendered component */}
+              <div className="p-10 bg-white">
+                <CitationPreview
+                  title="Important Quote"
+                  text="Education is a process of living and not a preparation for future living."
+                  author="John Dewey (1897)"
+                />
+              </div>
+
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ <span className="text-[var(--ink-2)]">&lt;Citation /&gt;</span> — props: title, text, children
+              </div>
+            </div>
+
+            {/* Second example without title */}
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · Citation / without title
+                </span>
+              </div>
+              <div className="p-10 bg-white">
+                <CitationPreview
+                  text="No one educates anyone, no one educates oneself, people educate each other, mediated by the world."
+                  author="Paulo Freire — Pedagogy of the Oppressed"
+                />
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ without the <span className="text-[var(--ink-2)]">title</span> prop — text + children only
+              </div>
+            </div>
+          </section>
+
+          {/* 03 — Props */}
+          <section id="props">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#props" aria-hidden="true">#</a>
+              <span className="doc-h2-num">03 · API</span>
+              Props
+            </h2>
+            <p className="doc-p">
+              The component accepts four props. All are optional for maximum
+              composition flexibility.
+            </p>
+
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    <th>Prop</th>
+                    <th>Type</th>
+                    <th>Default</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>title</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Optional heading above the quote (rendered as <code className="font-jetbrains text-[12px] bg-[var(--bg-2)] px-1 rounded border border-rule">h3</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>text</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Quote body. Accepts JSX to format passages in bold or italic</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>children</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Author attribution, right-aligned below the quote</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--muted)" }}>backgroundColor</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Reserved for future variants. Not used in the current implementation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <Callout variant="tip" label="children as attribution">
+              <p>
+                Pass the author inside the component:{" "}
+                <code>{"<Citation>Paulo Freire (1968)</Citation>"}</code>. This
+                preserves semantic markup and makes independent styling easier.
+              </p>
+            </Callout>
+          </section>
+
+          {/* 04 — Usage */}
+          <section id="usage">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#usage" aria-hidden="true">#</a>
+              <span className="doc-h2-num">04 · Examples</span>
+              Usage
+            </h2>
+            <p className="doc-p">
+              Import the component and pass props directly. There is no external
+              Context or Provider dependency.
+            </p>
+
+            <h3 className="doc-h3">Basic usage</h3>
+            <DocCodeBlock
+              filename="Unit01.tsx"
+              raw={`import { Citation } from '@modfly/ui'\n\nexport function Lesson01() {\n  return (\n    <Citation\n      title="Important Quote"\n      text="Education is a process of living and not a preparation for future living."\n    >\n      John Dewey (1897)\n    </Citation>\n  )\n}`}
+            >
+              <pre style={{ margin: 0 }}>
+                <span className="tok-key">import</span>{" "}{"{ "}
+                <span className="tok-tag">Citation</span>
+                {" }"}{" "}
+                <span className="tok-key">from</span>{" "}
+                <span className="tok-str">&apos;@modfly/ui&apos;</span>
+                {"\n\n"}
+                <span className="tok-key">export function</span>{" "}
+                <span className="tok-fn">Lesson01</span>() {"{"}
+                {"\n"}
+                {"  "}<span className="tok-key">return</span> ({"\n"}
+                {"    "}&lt;<span className="tok-tag">Citation</span>{"\n"}
+                {"      "}<span className="tok-attr">title</span>=
+                <span className="tok-str">&quot;Important Quote&quot;</span>
+                {"\n"}
+                {"      "}<span className="tok-attr">text</span>=
+                <span className="tok-str">
+                  &quot;Education is a process of living and not a preparation for future living.&quot;
+                </span>
+                {"\n"}
+                {"    "}&gt;{"\n"}
+                {"      "}John Dewey (1897){"\n"}
+                {"    "}&lt;/<span className="tok-tag">Citation</span>&gt;{"\n"}
+                {"  "}){"\n"}
+                {"}"}
+              </pre>
+            </DocCodeBlock>
+
+            <h3 className="doc-h3">With JSX in text</h3>
+            <p className="doc-p">
+              The <code>text</code> prop accepts <code>ReactNode</code>, so you can
+              emphasize key passages directly:
+            </p>
+            <DocCodeBlock
+              filename="Unit01.tsx"
+              raw={`<Citation\n  text={\n    <>\n      Education is <strong>a process of living</strong>{" "}\n      and not a preparation for future living.\n    </>\n  }\n>\n  John Dewey (1897)\n</Citation>`}
+            >
+              <pre style={{ margin: 0 }}>
+                &lt;<span className="tok-tag">Citation</span>{"\n"}
+                {"  "}<span className="tok-attr">text</span>={"{"}{"\n"}
+                {"    "}&lt;&gt;{"\n"}
+                {"      "}Education is{" "}
+                &lt;<span className="tok-tag">strong</span>&gt;
+                a process of living
+                &lt;/<span className="tok-tag">strong</span>&gt;{" "}
+                and not a preparation for future living.{"\n"}
+                {"    "}&lt;/&gt;{"\n"}
+                {"  "}{"}"}{"\n"}
+                &gt;{"\n"}
+                {"  "}John Dewey (1897){"\n"}
+                &lt;/<span className="tok-tag">Citation</span>&gt;
+              </pre>
+            </DocCodeBlock>
+
+            <Callout variant="warn" label="Global CSS required">
+              <p>
+                The component relies on Tailwind classes generated by the library.
+                Without <code>./node_modules/@modfly/ui/dist/**/*.js</code> in
+                your tailwind.config <code>content</code>, those classes will be
+                omitted from the bundle and the layout will break.
+              </p>
+            </Callout>
+          </section>
+
+          {/* 05 — Variants */}
+          <section id="variants">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#variants" aria-hidden="true">#</a>
+              <span className="doc-h2-num">05 · Variations</span>
+              Variants
+            </h2>
+            <p className="doc-p">
+              Citation currently ships with one visual variant (green icon). The
+              yellow variant (<code>bookYellow</code>) is planned for the next
+              asset migration.
+            </p>
+
+            <div className="grid grid-cols-2 gap-5 my-7">
+              {/* Green */}
+              <div className="border border-rule rounded-xl overflow-hidden bg-[var(--paper)]">
+                <div className="px-4 py-2.5 border-b border-rule bg-[var(--bg)] flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[var(--green)]" />
+                  <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">Green · default</span>
+                </div>
+                <div className="p-6 bg-white">
+                  <CitationPreview
+                    text="Learning is more effective when students find meaning in what they learn."
+                    author="Lev Vygotsky"
+                    color="green"
+                  />
+                </div>
+              </div>
+
+              {/* Yellow (planned) */}
+              <div className="border border-rule border-dashed rounded-xl overflow-hidden bg-[var(--paper)]">
+                <div className="px-4 py-2.5 border-b border-rule bg-[var(--bg)] flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[var(--yellow)]" />
+                  <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">Yellow · migrating</span>
+                  <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                    coming soon
+                  </span>
+                </div>
+                <div className="p-6 bg-white opacity-60">
+                  <CitationPreview
+                    text="Learning is more effective when students find meaning in what they learn."
+                    author="Lev Vygotsky"
+                    color="yellow"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Accessibility */}
+            <h3 id="accessibility" className="doc-h3" style={{ scrollMarginTop: "88px" }}>
+              Accessibility
+            </h3>
+            <p className="doc-p">
+              The book icon is decorative — it carries no semantic meaning. The
+              quote text is marked up as a paragraph (<code>&lt;p&gt;</code>) and
+              the title as <code>&lt;h3&gt;</code>, preserving document hierarchy.
+            </p>
+            <ul className="prose-ul">
+              <li className="prose-li">
+                The book image should have <code>alt=&quot;&quot;</code> so screen
+                readers ignore it (or use the title text, as it currently does).
+              </li>
+              <li className="prose-li">
+                Author attribution (<code>children</code>) must maintain sufficient
+                contrast — verify against the module&apos;s background color.
+              </li>
+              <li className="prose-li">
+                For long quotes, consider wrapping them in{" "}
+                <code>&lt;blockquote&gt;</code> for proper semantics.
+              </li>
+            </ul>
+
+            <Callout variant="tip" label="Semantics tip">
+              <p>
+                In future versions the component will use{" "}
+                <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> for
+                author attribution, aligning with the HTML5 specification for
+                quotes with an identified source.
+              </p>
+            </Callout>
+          </section>
+
+          <hr className="doc-hr" />
+
+          <Pager
+            prev={{
+              href: "/docs/components/figure",
+              label: "Previous",
+              title: "Figure",
+            }}
+            next={{
+              href: "/docs/components/indentcitation",
+              label: "Next",
+              title: "IndentCitation",
+            }}
+          />
+
+          <footer className="pg-foot">
+            <span>
+              Last updated <b style={{ color: "var(--ink-2)" }}>May 27, 2026</b>
+            </span>
+            <a
+              href="https://github.com/r0b14/Modfly.ui/tree/main/apps/curso-template/src/components/molecules/citation"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View source ↗
+            </a>
+            <a
+              href="https://github.com/r0b14/Modfly.ui/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Report an issue
+            </a>
+            <span className="right">© Modfly UI · MIT</span>
+          </footer>
+        </article>
+      </div>
+
+      <RightToc
+        entries={TOC_ENTRIES_EN}
         readTime="~4 min"
         editHref="https://github.com/r0b14/Modfly.ui"
       />

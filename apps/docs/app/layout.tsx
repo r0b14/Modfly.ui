@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site";
+import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -78,7 +79,7 @@ export default function RootLayout({
           <span style={{ background: "var(--pink)", transitionDelay: "0.32s" }}></span>
           <span style={{ background: "var(--purple)", transitionDelay: "0.40s" }}></span>
         </div>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 
 interface TocEntry {
   id: string;
@@ -18,14 +19,15 @@ export function RightToc({ entries, readTime = "~5 min", editHref }: RightTocPro
   const [activeId, setActiveId] = useState<string>("");
   const [progress, setProgress] = useState(0);
   const fillRef = useRef<HTMLDivElement>(null);
+  const { isPt } = useLanguage();
 
   useEffect(() => {
     const ids = entries.map((e) => e.id);
     const observers: IntersectionObserver[] = [];
 
     const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      (observed) => {
+        observed.forEach((entry) => {
           if (entry.isIntersecting) setActiveId(entry.target.id);
         });
       },
@@ -61,7 +63,7 @@ export function RightToc({ entries, readTime = "~5 min", editHref }: RightTocPro
     <div className="toc">
       <span className="toc-chip">{readTime}</span>
 
-      <div className="toc-label">On this page</div>
+      <div className="toc-label">{isPt ? "Nesta página" : "On this page"}</div>
       <ul className="toc-list">
         {entries.map((e) => (
           <li
@@ -76,7 +78,7 @@ export function RightToc({ entries, readTime = "~5 min", editHref }: RightTocPro
 
       <div className="toc-progress">
         <div className="toc-progress-label">
-          <span>Progress</span>
+          <span>{isPt ? "Progresso" : "Progress"}</span>
           <b>{Math.round(progress)}%</b>
         </div>
         <div className="toc-progress-bar">
@@ -92,11 +94,11 @@ export function RightToc({ entries, readTime = "~5 min", editHref }: RightTocPro
         <div className="toc-meta">
           <a href={editHref} target="_blank" rel="noopener noreferrer">
             <span className="icon">✎</span>
-            Edit this page
+            {isPt ? "Editar esta página" : "Edit this page"}
           </a>
           <a href="https://github.com/r0b14/Modfly.ui/issues" target="_blank" rel="noopener noreferrer">
             <span className="icon">⚑</span>
-            Report an issue
+            {isPt ? "Reportar um problema" : "Report an issue"}
           </a>
         </div>
       )}

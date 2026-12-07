@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export function AccordionPCEPreview({ title = "Para saber mais" }: { title?: string }) {
+export function AccordionPCEPreview({
+  title = "Para saber mais",
+  body = "Aqui ficam textos complementares, links de referência ou materiais de aprofundamento do módulo. O conteúdo só é revelado após o clique, mantendo a página organizada.",
+}: {
+  title?: string;
+  body?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -70,9 +76,7 @@ export function AccordionPCEPreview({ title = "Para saber mais" }: { title?: str
             lineHeight: 1.7,
           }}
         >
-          Aqui ficam textos complementares, links de referência ou materiais de
-          aprofundamento do módulo. O conteúdo só é revelado após o clique,
-          mantendo a página organizada.
+          {body}
         </div>
       </div>
     </div>

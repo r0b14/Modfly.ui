@@ -2,6 +2,7 @@ import { DocCodeBlock } from "@/components/docs/DocCodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { Pager } from "@/components/docs/Pager";
 import { RightToc } from "@/components/docs/RightToc";
+import { Lang } from "@/lib/i18n";
 
 import type { Metadata } from "next";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs/components/tooltip" },
 };
 
-const TOC_ENTRIES = [
+const TOC_ENTRIES_PT = [
   { id: "visao-geral", label: "Visão geral" },
   { id: "preview", label: "Visualização" },
   { id: "props", label: "Propriedades" },
@@ -21,7 +22,20 @@ const TOC_ENTRIES = [
   { id: "acessibilidade", label: "Acessibilidade", level: 3 as const },
 ];
 
+const TOC_ENTRIES_EN = [
+  { id: "overview", label: "Overview" },
+  { id: "preview", label: "Preview" },
+  { id: "props", label: "Props" },
+  { id: "usage", label: "Usage" },
+  { id: "variants", label: "Variants" },
+  { id: "accessibility", label: "Accessibility", level: 3 as const },
+];
+
 export default function TooltipPage() {
+  return <Lang pt={<PtContent />} en={<EnContent />} />;
+}
+
+function PtContent() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
       <div className="min-w-0 px-4 sm:px-6 lg:px-10">
@@ -77,7 +91,7 @@ export default function TooltipPage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · Tooltip / hover
+                  Prévia · Tooltip / hover
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   átomo
@@ -97,7 +111,7 @@ export default function TooltipPage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · TooltipLegacy / hover
+                  Prévia · TooltipLegacy / hover
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   átomo
@@ -286,7 +300,278 @@ export default function TooltipPage() {
         </article>
       </div>
 
-      <RightToc entries={TOC_ENTRIES} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
+      <RightToc entries={TOC_ENTRIES_PT} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
+    </div>
+  );
+}
+
+function EnContent() {
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
+        <header className="doc-head">
+          <div className="doc-cat">Atoms · Reference</div>
+          <h1 className="doc-title">
+            Tooltip<i>.</i>
+          </h1>
+          <p className="doc-lead">
+            Dotted-underlined term that reveals an explanation on hover, in two generations:{" "}
+            <strong>Tooltip</strong>, the new light-blue bubble with a rounded tail, and{" "}
+            <strong>TooltipLegacy</strong>, the previous yellow version with a triangular arrow.
+          </p>
+          <div className="doc-meta">
+            <div className="doc-meta-item">Package <b>@modfly/ui</b></div>
+            <div className="doc-meta-item">Category <b>atom</b></div>
+            <div className="doc-meta-item">Exports <b>2</b></div>
+            <div className="doc-meta-item">Status <b style={{ color: "var(--green)" }}>stable</b></div>
+          </div>
+        </header>
+
+        <article className="doc-prose">
+          <section id="overview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#overview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">01 · Context</span>
+              Overview
+            </h2>
+            <p className="doc-p">
+              Both mark a term (<code>text</code>) with a dotted underline and, on hover, display a
+              bubble with <code>content</code> automatically positioned so it never leaves the
+              viewport. The new <code>Tooltip</code> uses a light-blue bubble (<code>#D1F1FF</code>)
+              with rounded corners and a rounded tail — which can be omitted with{" "}
+              <code>showArrow=false</code>; <code>TooltipLegacy</code> keeps the yellow bubble with
+              a triangular arrow.
+            </p>
+            <Callout variant="info" label="When to use">
+              <p>
+                Use to explain a technical term without interrupting the learner&apos;s reading
+                flow, instead of linking out to an external glossary. Prefer the new{" "}
+                <code>Tooltip</code> in new modules.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="preview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#preview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">02 · Demo</span>
+              Preview
+            </h2>
+            <p className="doc-p">The new design:</p>
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · Tooltip / hover
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  atom
+                </span>
+              </div>
+              <div className="p-10 pb-32 bg-white flex justify-center">
+                <p className="m-0" style={{ fontSize: 16, color: "#222" }}>
+                  According to <TooltipPreview design="new" text="BNCC, 2018, p. 30" content="Competency is the mobilization of knowledge, skills, attitudes, and values to solve everyday life demands." />, competency mobilizes knowledge and attitudes.
+                </p>
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ hover over the underlined term — <span className="text-[var(--ink-2)]">&lt;Tooltip /&gt;</span>
+              </div>
+            </div>
+
+            <p className="doc-p">The legacy version:</p>
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · TooltipLegacy / hover
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  atom
+                </span>
+              </div>
+              <div className="p-10 pb-32 bg-white flex justify-center">
+                <p className="m-0" style={{ fontSize: 16, color: "#222" }}>
+                  The concept of <TooltipPreview design="legacy" text="Restorative Justice" content="A model of justice focused on repairing the harm caused, not merely punishing." /> changed how schools handle conflict.
+                </p>
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ hover over the underlined term — <span className="text-[var(--ink-2)]">&lt;TooltipLegacy /&gt;</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="props">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#props" aria-hidden="true">#</a>
+              <span className="doc-h2-num">03 · API</span>
+              Props
+            </h2>
+            <p className="doc-p">
+              Both versions share the same API; <code>showArrow</code> exists only on the new{" "}
+              <code>Tooltip</code> and the default <code>bgColor</code> differs between them:
+            </p>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>text</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Underlined term, always visible (required)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>content</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string | ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Explanation shown in the bubble on hover (required)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>position</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>left | center | right</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>center</span></td>
+                    <td>Preferred bubble alignment on desktop screens</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>showArrow</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>boolean</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>true</span></td>
+                    <td>Shows the bubble tail (new <code>Tooltip</code> only)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>reference</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string | ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Bibliographic reference displayed at the bottom of the bubble</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>width / widthMobile / height</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>number</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Bubble dimensions in px, with automatic responsive fallback</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>bgColor</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>#D1F1FF · legacy: #FFDB70</span></td>
+                    <td>Bubble background color</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <Callout variant="warn" label="Automatic repositioning">
+              <p>
+                The bubble recalculates its position on <code>resize</code> and <code>scroll</code>,
+                ensuring it never clips against screen edges — including on mobile, where it always
+                centers.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="usage">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#usage" aria-hidden="true">#</a>
+              <span className="doc-h2-num">04 · Examples</span>
+              Usage
+            </h2>
+            <DocCodeBlock
+              filename="Unit01.tsx"
+              raw={`import { Tooltip, TooltipLegacy } from '@modfly/ui'\n\nexport function Lesson01() {\n  return (\n    <p>\n      According to{' '}\n      <Tooltip\n        text="BNCC, 2018, p. 30"\n        content="Competency is the mobilization of knowledge and attitudes."\n      />\n      {' '}and the concept of{' '}\n      <TooltipLegacy\n        text="Restorative Justice"\n        content="A model of justice focused on repairing the harm caused."\n      />\n      .\n    </p>\n  )\n}`}
+            >
+              <pre style={{ margin: 0 }}>
+                <span className="tok-key">import</span>{" "}{"{ "}
+                <span className="tok-tag">Tooltip</span>,{" "}
+                <span className="tok-tag">TooltipLegacy</span>
+                {" }"}{" "}
+                <span className="tok-key">from</span>{" "}
+                <span className="tok-str">&apos;@modfly/ui&apos;</span>
+                {"\n\n"}
+                <span className="tok-key">export function</span>{" "}
+                <span className="tok-fn">Lesson01</span>() {"{"}
+                {"\n"}
+                {"  "}<span className="tok-key">return</span> ({"\n"}
+                {"    "}&lt;<span className="tok-tag">Tooltip</span>{"\n"}
+                {"      "}<span className="tok-attr">text</span>=<span className="tok-str">&quot;BNCC, 2018, p. 30&quot;</span>{"\n"}
+                {"      "}<span className="tok-attr">content</span>=<span className="tok-str">&quot;Competency is the mobilization of knowledge and attitudes.&quot;</span>{"\n"}
+                {"    "}/&gt;{"\n"}
+                {"  "}){"\n"}
+                {"}"}
+              </pre>
+            </DocCodeBlock>
+          </section>
+
+          <section id="variants">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#variants" aria-hidden="true">#</a>
+              <span className="doc-h2-num">05 · Variations</span>
+              Variants
+            </h2>
+            <p className="doc-p">
+              With <code>showArrow=false</code> the new bubble becomes a tail-less container; with{" "}
+              <code>reference</code>, it gains a bibliographic citation in the footer:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-7">
+              <div className="border border-rule rounded-xl overflow-hidden bg-[var(--paper)]">
+                <div className="px-4 py-2.5 border-b border-rule bg-[var(--bg)] flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full" style={{ background: "#D1F1FF" }} />
+                  <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">new · no tail</span>
+                </div>
+                <div className="p-8 pb-28 bg-white flex justify-center">
+                  <p className="m-0" style={{ fontSize: 15, color: "#222" }}>
+                    A simple <TooltipPreview design="new" showArrow={false} text="tooltip container" content="Tail-less bubble, useful as an anchored highlight box." />.
+                  </p>
+                </div>
+              </div>
+              <div className="border border-rule rounded-xl overflow-hidden bg-[var(--paper)]">
+                <div className="px-4 py-2.5 border-b border-rule bg-[var(--bg)] flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full" style={{ background: "#D1F1FF" }} />
+                  <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">new · with reference</span>
+                </div>
+                <div className="p-8 pb-28 bg-white flex justify-center">
+                  <p className="m-0" style={{ fontSize: 15, color: "#222" }}>
+                    The <TooltipPreview
+                      design="new"
+                      text="Zone of Proximal Development"
+                      content="Distance between what a learner can do independently and what they can achieve with guidance."
+                      reference="VYGOTSKY, L. S. 1978."
+                    /> guides lesson planning.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <h3 id="accessibility" className="doc-h3" style={{ scrollMarginTop: "88px" }}>
+              Accessibility
+            </h3>
+            <ul className="prose-ul">
+              <li className="prose-li">
+                The trigger is activated by <code>onMouseEnter</code>/<code>onMouseLeave</code> — on
+                touch screens, also consider adding a tap handler for the same term.
+              </li>
+              <li className="prose-li">
+                Contrast between the bubble text (black) and <code>bgColor</code> should remain high
+                if the default color is customized.
+              </li>
+            </ul>
+          </section>
+
+          <hr className="doc-hr" />
+
+          <Pager
+            prev={{ href: "/docs/components/buttonpdfdownload", label: "Previous", title: "ButtonPdfDownload" }}
+            next={{ href: "/docs/components/postit", label: "Next", title: "Postit" }}
+          />
+
+          <footer className="pg-foot">
+            <span>Last updated <b style={{ color: "var(--ink-2)" }}>Jul 25, 2026</b></span>
+            <a href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/atoms/tooltip" target="_blank" rel="noopener noreferrer">View source ↗</a>
+            <a href="https://github.com/r0b14/Modfly.ui/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+            <span className="right">© Modfly UI · MIT</span>
+          </footer>
+        </article>
+      </div>
+
+      <RightToc entries={TOC_ENTRIES_EN} readTime="~3 min" editHref="https://github.com/r0b14/Modfly.ui" />
     </div>
   );
 }

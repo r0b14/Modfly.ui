@@ -2,6 +2,7 @@ import { DocCodeBlock } from "@/components/docs/DocCodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { Pager } from "@/components/docs/Pager";
 import { RightToc } from "@/components/docs/RightToc";
+import { Lang } from "@/lib/i18n";
 
 import type { Metadata } from "next";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs/components/rangegreen" },
 };
 
-const TOC_ENTRIES = [
+const PT_TOC_ENTRIES = [
   { id: "visao-geral", label: "Visão geral" },
   { id: "preview", label: "Visualização" },
   { id: "props", label: "Propriedades" },
@@ -20,7 +21,20 @@ const TOC_ENTRIES = [
   { id: "acessibilidade", label: "Acessibilidade", level: 3 as const },
 ];
 
+const EN_TOC_ENTRIES = [
+  { id: "overview", label: "Overview" },
+  { id: "preview", label: "Preview" },
+  { id: "props", label: "Props" },
+  { id: "usage", label: "Usage" },
+  { id: "variants", label: "Variants" },
+  { id: "accessibility", label: "Accessibility", level: 3 as const },
+];
+
 export default function RangeGreenPage() {
+  return <Lang pt={<PtContent />} en={<EnContent />} />;
+}
+
+function PtContent() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
       <div className="min-w-0 px-4 sm:px-6 lg:px-10">
@@ -71,7 +85,7 @@ export default function RangeGreenPage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · RangeGreen / variant 1
+                  Prévia · RangeGreen / variant 1
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   átomo
@@ -198,7 +212,190 @@ export default function RangeGreenPage() {
         </article>
       </div>
 
-      <RightToc entries={TOC_ENTRIES} readTime="~2 min" editHref="https://github.com/r0b14/Modfly.ui" />
+      <RightToc entries={PT_TOC_ENTRIES} readTime="~2 min" editHref="https://github.com/r0b14/Modfly.ui" />
+    </div>
+  );
+}
+
+function EnContent() {
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
+        <header className="doc-head">
+          <div className="doc-cat">Atoms · Reference</div>
+          <h1 className="doc-title">
+            RangeGreen<i>.</i>
+          </h1>
+          <p className="doc-lead">
+            Horizontal green band with three visual sub-variants (straight, rounded, and thin
+            borders) — same concept as RangeBlue, with a different palette and more styling options.
+          </p>
+          <div className="doc-meta">
+            <div className="doc-meta-item">Package <b>@modfly/ui</b></div>
+            <div className="doc-meta-item">Category <b>atom</b></div>
+            <div className="doc-meta-item">Props <b>2</b></div>
+            <div className="doc-meta-item">Status <b style={{ color: "var(--green)" }}>stable</b></div>
+          </div>
+        </header>
+
+        <article className="doc-prose">
+          <section id="overview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#overview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">01 · Context</span>
+              Overview
+            </h2>
+            <p className="doc-p">
+              <code>RangeGreen</code> has three variants (<code>variant: 1 | 2 | 3</code>), each
+              with its own decorative border, background color, and corner radius — variant 1 is the
+              widest and straightest (100% width, no radius), while variants 2 and 3 are narrower
+              (1065px) and rounded.
+            </p>
+            <Callout variant="info" label="When to use">
+              <p>
+                Use for the same purpose as <code>RangeBlue</code>, when the green palette fits
+                better with the rest of the module.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="preview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#preview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">02 · Demo</span>
+              Preview
+            </h2>
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · RangeGreen / variant 1
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  atom
+                </span>
+              </div>
+              <div className="bg-white flex justify-center py-6">
+                <RangeGreenPreview variant={1}>
+                  <p style={{ margin: 0 }}>Content inside the green band, variant 1.</p>
+                </RangeGreenPreview>
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ <span className="text-[var(--ink-2)]">&lt;RangeGreen /&gt;</span> — props: children, variant
+              </div>
+            </div>
+          </section>
+
+          <section id="props">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#props" aria-hidden="true">#</a>
+              <span className="doc-h2-num">03 · API</span>
+              Props
+            </h2>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>children</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Main content (required)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>variant</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>1 | 2 | 3</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>1</span></td>
+                    <td>Sub-style: border, background color, and width change per variant</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <Callout variant="tip" label="No bgColor">
+              <p>
+                Unlike <code>RangeBlue</code>, <code>RangeGreen</code> does not have a{" "}
+                <code>bgColor</code> prop — the background color is always determined by the selected{" "}
+                <code>variant</code>.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="usage">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#usage" aria-hidden="true">#</a>
+              <span className="doc-h2-num">04 · Examples</span>
+              Usage
+            </h2>
+            <DocCodeBlock
+              filename="Unit01.tsx"
+              raw={`import { RangeGreen } from '@modfly/ui'\n\nexport function Lesson01() {\n  return (\n    <RangeGreen variant={2}>\n      <p>Main content.</p>\n    </RangeGreen>\n  )\n}`}
+            >
+              <pre style={{ margin: 0 }}>
+                <span className="tok-key">import</span>{" "}{"{ "}
+                <span className="tok-tag">RangeGreen</span>
+                {" }"}{" "}
+                <span className="tok-key">from</span>{" "}
+                <span className="tok-str">&apos;@modfly/ui&apos;</span>
+                {"\n\n"}
+                <span className="tok-key">export function</span>{" "}
+                <span className="tok-fn">Lesson01</span>() {"{"}
+                {"\n"}
+                {"  "}<span className="tok-key">return</span> ({"\n"}
+                {"    "}&lt;<span className="tok-tag">RangeGreen</span>{" "}
+                <span className="tok-attr">variant</span>={"{"}<span className="tok-num">2</span>{"}"}&gt;{"\n"}
+                {"      "}&lt;p&gt;Main content.&lt;/p&gt;{"\n"}
+                {"    "}&lt;/<span className="tok-tag">RangeGreen</span>&gt;{"\n"}
+                {"  "}){"\n"}
+                {"}"}
+              </pre>
+            </DocCodeBlock>
+          </section>
+
+          <section id="variants">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#variants" aria-hidden="true">#</a>
+              <span className="doc-h2-num">05 · Variations</span>
+              Variants
+            </h2>
+            <div className="grid grid-cols-1 gap-6 my-7">
+              <div className="border border-rule rounded-xl overflow-hidden bg-white flex justify-center py-6">
+                <RangeGreenPreview variant={2}>
+                  <p style={{ margin: 0 }}>Variant 2 — narrower, rounded corners.</p>
+                </RangeGreenPreview>
+              </div>
+              <div className="border border-rule rounded-xl overflow-hidden bg-white flex justify-center py-6">
+                <RangeGreenPreview variant={3}>
+                  <p style={{ margin: 0 }}>Variant 3 — thinner border.</p>
+                </RangeGreenPreview>
+              </div>
+            </div>
+
+            <h3 id="accessibility" className="doc-h3" style={{ scrollMarginTop: "88px" }}>
+              Accessibility
+            </h3>
+            <ul className="prose-ul">
+              <li className="prose-li">The decorative top and bottom bands are purely visual.</li>
+            </ul>
+          </section>
+
+          <hr className="doc-hr" />
+
+          <Pager
+            prev={{ href: "/docs/components/rangeblue", label: "Previous", title: "RangeBlue" }}
+            next={{ href: "/docs/components/cards", label: "Next", title: "Cards" }}
+          />
+
+          <footer className="pg-foot">
+            <span>Last updated <b style={{ color: "var(--ink-2)" }}>Jul 24, 2026</b></span>
+            <a href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/atoms/rangeGreen" target="_blank" rel="noopener noreferrer">View source ↗</a>
+            <a href="https://github.com/r0b14/Modfly.ui/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+            <span className="right">© Modfly UI · MIT</span>
+          </footer>
+        </article>
+      </div>
+
+      <RightToc entries={EN_TOC_ENTRIES} readTime="~2 min" editHref="https://github.com/r0b14/Modfly.ui" />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Modfly UI",
-  title: "Modfly UI — Components built for learning",
+  title: "Modfly UI — Componentes feitos para aprender",
   description:
     "Biblioteca de componentes React projetada para e-learning: atoms, molecules, organisms e templates prontos para cursos estruturados.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://modfly.design",

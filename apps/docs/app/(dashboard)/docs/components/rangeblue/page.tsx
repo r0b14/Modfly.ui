@@ -2,6 +2,7 @@ import { DocCodeBlock } from "@/components/docs/DocCodeBlock";
 import { Callout } from "@/components/docs/Callout";
 import { Pager } from "@/components/docs/Pager";
 import { RightToc } from "@/components/docs/RightToc";
+import { Lang } from "@/lib/i18n";
 
 import type { Metadata } from "next";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs/components/rangeblue" },
 };
 
-const TOC_ENTRIES = [
+const PT_TOC_ENTRIES = [
   { id: "visao-geral", label: "Visão geral" },
   { id: "preview", label: "Visualização" },
   { id: "props", label: "Propriedades" },
@@ -20,7 +21,20 @@ const TOC_ENTRIES = [
   { id: "acessibilidade", label: "Acessibilidade", level: 3 as const },
 ];
 
+const EN_TOC_ENTRIES = [
+  { id: "overview", label: "Overview" },
+  { id: "preview", label: "Preview" },
+  { id: "props", label: "Props" },
+  { id: "usage", label: "Usage" },
+  { id: "variants", label: "Variants" },
+  { id: "accessibility", label: "Accessibility", level: 3 as const },
+];
+
 export default function RangeBluePage() {
+  return <Lang pt={<PtContent />} en={<EnContent />} />;
+}
+
+function PtContent() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
       <div className="min-w-0 px-4 sm:px-6 lg:px-10">
@@ -73,7 +87,7 @@ export default function RangeBluePage() {
             <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
                 <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
-                  Preview · RangeBlue / Default
+                  Prévia · RangeBlue / Padrão
                 </span>
                 <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
                   átomo
@@ -202,7 +216,193 @@ export default function RangeBluePage() {
         </article>
       </div>
 
-      <RightToc entries={TOC_ENTRIES} readTime="~2 min" editHref="https://github.com/r0b14/Modfly.ui" />
+      <RightToc entries={PT_TOC_ENTRIES} readTime="~2 min" editHref="https://github.com/r0b14/Modfly.ui" />
+    </div>
+  );
+}
+
+function EnContent() {
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_260px] min-h-screen">
+      <div className="min-w-0 px-4 sm:px-6 lg:px-10">
+        <header className="doc-head">
+          <div className="doc-cat">Atoms · Reference</div>
+          <h1 className="doc-title">
+            RangeBlue<i>.</i>
+          </h1>
+          <p className="doc-lead">
+            Horizontal blue-background band with decorative wavy borders at the top and bottom —
+            wraps highlighted content with optional supporting text alongside it.
+          </p>
+          <div className="doc-meta">
+            <div className="doc-meta-item">Package <b>@modfly/ui</b></div>
+            <div className="doc-meta-item">Category <b>atom</b></div>
+            <div className="doc-meta-item">Props <b>4</b></div>
+            <div className="doc-meta-item">Status <b style={{ color: "var(--green)" }}>stable</b></div>
+          </div>
+        </header>
+
+        <article className="doc-prose">
+          <section id="overview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#overview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">01 · Context</span>
+              Overview
+            </h2>
+            <p className="doc-p">
+              <code>RangeBlue</code> wraps <code>children</code> in a light-blue background band
+              with two decorative SVG waves at the top and bottom. By default, it displays{" "}
+              <code>children</code> next to an optional <code>text</code> block; with{" "}
+              <code>isCustomContent</code>, it renders only <code>children</code> without the
+              automatic layout split.
+            </p>
+            <Callout variant="info" label="When to use">
+              <p>
+                Use to highlight a content block (e.g., a summary or quote) within the module flow.
+                For the green variant with 3 sub-styles, see <code>RangeGreen</code>.
+              </p>
+            </Callout>
+          </section>
+
+          <section id="preview">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#preview" aria-hidden="true">#</a>
+              <span className="doc-h2-num">02 · Demo</span>
+              Preview
+            </h2>
+            <div className="my-7 bg-[var(--paper)] border border-rule rounded-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-rule bg-[var(--bg)]">
+                <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mono">
+                  Preview · RangeBlue / Default
+                </span>
+                <span className="ml-auto font-jetbrains text-[9px] text-[var(--muted)] bg-[var(--bg-2)] py-[2px] px-[7px] rounded-full border border-rule mono">
+                  atom
+                </span>
+              </div>
+              <div className="bg-white">
+                <RangeBluePreview text="Supporting text alongside the main content.">
+                  <p style={{ margin: 0 }}>Main content inside the band.</p>
+                </RangeBluePreview>
+              </div>
+              <div className="px-4 py-2 border-t border-rule bg-[var(--bg)] font-jetbrains text-[10px] text-[var(--muted)] mono">
+                ↑ <span className="text-[var(--ink-2)]">&lt;RangeBlue /&gt;</span> — props: children, text, bgColor, isCustomContent
+              </div>
+            </div>
+          </section>
+
+          <section id="props">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#props" aria-hidden="true">#</a>
+              <span className="doc-h2-num">03 · API</span>
+              Props
+            </h2>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>children</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Main content (required)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>text</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>ReactNode</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>—</span></td>
+                    <td>Supporting text alongside the content (ignored when <code>isCustomContent</code> is true)</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>bgColor</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>string</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>&quot;#E3F4FF&quot;</span></td>
+                    <td>Background color of the band</td>
+                  </tr>
+                  <tr>
+                    <td><span className="mono" style={{ fontSize: "12.5px", color: "var(--orange)" }}>isCustomContent</span></td>
+                    <td><span className="mono" style={{ fontSize: "12.5px" }}>boolean</span></td>
+                    <td><span className="mono text-[var(--muted)]" style={{ fontSize: "12.5px" }}>false</span></td>
+                    <td>When true, ignores <code>text</code> and renders only <code>children</code> with a free-form layout</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="usage">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#usage" aria-hidden="true">#</a>
+              <span className="doc-h2-num">04 · Examples</span>
+              Usage
+            </h2>
+            <DocCodeBlock
+              filename="Unit01.tsx"
+              raw={`import { RangeBlue } from '@modfly/ui'\n\nexport function Lesson01() {\n  return (\n    <RangeBlue text="Supporting text.">\n      <p>Main content.</p>\n    </RangeBlue>\n  )\n}`}
+            >
+              <pre style={{ margin: 0 }}>
+                <span className="tok-key">import</span>{" "}{"{ "}
+                <span className="tok-tag">RangeBlue</span>
+                {" }"}{" "}
+                <span className="tok-key">from</span>{" "}
+                <span className="tok-str">&apos;@modfly/ui&apos;</span>
+                {"\n\n"}
+                <span className="tok-key">export function</span>{" "}
+                <span className="tok-fn">Lesson01</span>() {"{"}
+                {"\n"}
+                {"  "}<span className="tok-key">return</span> ({"\n"}
+                {"    "}&lt;<span className="tok-tag">RangeBlue</span>{" "}
+                <span className="tok-attr">text</span>=<span className="tok-str">&quot;Supporting text.&quot;</span>&gt;{"\n"}
+                {"      "}&lt;p&gt;Main content.&lt;/p&gt;{"\n"}
+                {"    "}&lt;/<span className="tok-tag">RangeBlue</span>&gt;{"\n"}
+                {"  "}){"\n"}
+                {"}"}
+              </pre>
+            </DocCodeBlock>
+          </section>
+
+          <section id="variants">
+            <h2 className="doc-h2">
+              <a className="doc-anchor" href="#variants" aria-hidden="true">#</a>
+              <span className="doc-h2-num">05 · Variations</span>
+              Variants
+            </h2>
+            <p className="doc-p">With <code>isCustomContent</code>, the layout is free-form:</p>
+            <div className="my-7 bg-white border border-rule rounded-xl overflow-hidden">
+              <RangeBluePreview isCustomContent>
+                <p style={{ margin: 0 }}>Free-form layout, without the automatic text split.</p>
+              </RangeBluePreview>
+            </div>
+
+            <h3 id="accessibility" className="doc-h3" style={{ scrollMarginTop: "88px" }}>
+              Accessibility
+            </h3>
+            <ul className="prose-ul">
+              <li className="prose-li">The decorative top and bottom waves are purely visual.</li>
+              <li className="prose-li">
+                Verify text contrast against <code>bgColor</code> when customized.
+              </li>
+            </ul>
+          </section>
+
+          <hr className="doc-hr" />
+
+          <Pager
+            prev={{ href: "/docs/components/exclamation", label: "Previous", title: "Exclamation" }}
+            next={{ href: "/docs/components/rangegreen", label: "Next", title: "RangeGreen" }}
+          />
+
+          <footer className="pg-foot">
+            <span>Last updated <b style={{ color: "var(--ink-2)" }}>Jul 24, 2026</b></span>
+            <a href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/atoms/rangeBlue" target="_blank" rel="noopener noreferrer">View source ↗</a>
+            <a href="https://github.com/r0b14/Modfly.ui/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+            <span className="right">© Modfly UI · MIT</span>
+          </footer>
+        </article>
+      </div>
+
+      <RightToc entries={EN_TOC_ENTRIES} readTime="~2 min" editHref="https://github.com/r0b14/Modfly.ui" />
     </div>
   );
 }
