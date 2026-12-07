@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react";
 import "../../curso-template/src/index.css"; // Import global styles
+import "@modfly/ui-avamec/styles.css";
 
 // Mock for BridgeRestApi (AVAMEC)
 if (typeof window !== "undefined") {
@@ -18,6 +19,7 @@ if (typeof window !== "undefined") {
 
 const preview: Preview = {
   parameters: {
+    options: { storySort: { order: ["Welcome", ["Portugues", "English"]] } },
     controls: {
       matchers: {
         color: /(background|color)$/i,

@@ -29,4 +29,8 @@ pnpm-debug.log*
 capturas-telas
 
 **/storybook-static/
+playwright-report/
+test-results/
+artifacts/
+packages/cli/registry/
 *.tsbuildinfo

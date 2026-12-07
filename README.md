@@ -159,6 +159,8 @@ Modfly.ui/
 │   └── curso-template/    # app de consumo — fonte dos componentes
 ├── packages/
 │   ├── ui/                # core da biblioteca (@modfly/ui)
+│   ├── ui-avamec/         # questões interativas (@modfly/ui-avamec)
+│   ├── cli/               # CLI que copia componentes (modfly)
 │   └── tsconfig/          # tsconfig compartilhado
 ├── docs/                  # documentação interna (infra, front, projeto, integrações, copyright)
 ├── LICENSE
@@ -191,7 +193,7 @@ flowchart TB
 ## Início rápido
 
 ```bash
-# Pré-requisito: Node 18+ e pnpm
+# Pré-requisito: Node 22.14+ e pnpm 9
 npm install -g pnpm
 
 # Clone e instale
@@ -213,7 +215,7 @@ O comando `pnpm dev` sobe todos os apps em paralelo via Turborepo.
 |:---|:---|:---|:---|
 | Storybook | `pnpm --filter storybook dev` | `localhost:6006` | Ver e testar componentes isolados |
 | Docs | `pnpm --filter docs dev` | `localhost:3000` | Navegar a documentação |
-| Curso Template | `pnpm --filter curso-template start` | `localhost:3000` | Ver componentes no contexto real de curso |
+| Curso Template | `pnpm --filter curso-template dev` | `localhost:3001` | Ver componentes no contexto real de curso |
 
 > Para testar um componente novo (ex: `Accordion` com `course="pce"`), o **Storybook** é o caminho mais rápido — crie uma story e veja o resultado isolado sem precisar navegar no app.
 
@@ -225,7 +227,7 @@ O comando `pnpm dev` sobe todos os apps em paralelo via Turborepo.
 # instala a lib
 pnpm add @modfly/ui
 
-# ou, no modelo CLI (em breve)
+# ou copie o código com a CLI (após a publicação no npm)
 npx modfly@latest add citation
 ```
 
@@ -244,7 +246,7 @@ import { Citation, Accordion } from '@modfly/ui'
 export default function Aula() {
   return (
     <Citation
-      author="Paulo Freire"
+      title="Paulo Freire"
       text="Ensinar não é transferir conhecimento, mas criar possibilidades para a sua produção."
     />
   )
@@ -259,8 +261,8 @@ export default function Aula() {
 ✅ Fase 0 — Monorepo + site de docs
 🔄 Fase 1 — Migração dos componentes para packages/ui
 🔄 Fase 2 — Deploy (Vercel) + domínio + npm
-⏳ Fase 3 — @modfly/ui-avamec (questões interativas)
-⏳ Fase 4 — CLI + polimento + Changesets
+🔄 Fase 3 — @modfly/ui-avamec (implementado; falta homologar na plataforma)
+🔄 Fase 4 — CLI + Changesets (implementados; falta publicar no npm)
 ```
 
 ---

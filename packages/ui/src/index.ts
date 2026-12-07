@@ -11,7 +11,7 @@ export type { EmbedProps } from "./components/molecules/embed";
 export { Figure } from "./components/molecules/figure";
 export type { FigureProps } from "./components/molecules/figure";
 export { ImageList } from "./components/molecules/imageList";
-export type { ImageListProps } from "./components/molecules/imageList";
+export type { ImageListProps, ImageListItem } from "./components/molecules/imageList";
 export { 
   IndentCitation, 
   IndentCitationBg, 
@@ -88,3 +88,5 @@ export { RangeGreen } from "./components/atoms/rangeGreen";
 export type { RangeGreenProps } from "./components/atoms/rangeGreen";
 export { Tooltip, TooltipLegacy } from "./components/atoms/tooltip";
 export type { TooltipProps, TooltipLegacyProps } from "./components/atoms/tooltip";
+export { PageRenderError } from "./components/atoms/pageRenderError";
+export type { PageRenderErrorProps } from "./components/atoms/pageRenderError";

@@ -68,6 +68,7 @@ export const MiniCards: React.FC<MiniCardProps> = ({ cardsData }) => {
               </div>
 
               <button
+                type="button"
                 className="absolute left-1/2 transform -translate-x-1/2 bottom-[-30px] rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-[#285C93] z-10 transition-transform hover:scale-110 active:scale-95"
                 onClick={() => handleToggle(index)}
                 aria-expanded={openIndex === index}

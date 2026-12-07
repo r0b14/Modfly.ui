@@ -132,6 +132,7 @@ export const CardsLegacy: React.FC<CardsLegacyProps> = ({ cardsData }) => {
               </div>
 
               <button
+                type="button"
                 className={`flex items-center justify-center rounded-full w-[60px] h-[60px] focus:outline-none shadow-lg transition-all duration-300 -mt-[30px] relative z-10`}
                 onClick={() => handleToggle(index)}
                 aria-label={`${openIndex === index ? "Fechar" : "Abrir"}: ${nome}`}

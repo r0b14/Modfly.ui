@@ -1,6 +1,6 @@
 # @modfly/ui
 
-Componentes React para cursos e-learning. Requer React 18+ e Tailwind CSS na aplicação.
+Componentes React para cursos e-learning. Requer React 18.2+ ou 19 e Tailwind CSS na aplicação.
 
 ```bash
 pnpm add @modfly/ui

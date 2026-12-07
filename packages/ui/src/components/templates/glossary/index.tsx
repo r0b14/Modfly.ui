@@ -27,7 +27,7 @@ export const Glossary: React.FC<GlossaryProps> = ({ word, definition, hasBoldTit
   const [position, setPosition] = useState<Position | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const show = () => {
     clearTimeout(closeTimer.current);

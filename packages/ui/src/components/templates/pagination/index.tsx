@@ -51,6 +51,7 @@ export const Pagination: React.FC<PaginationProps> = ({
       <div className="flex flex-col-reverse sm:flex-row items-center gap-8 md:gap-12">
         {/* Back Button */}
         <button
+          type="button"
           className="flex justify-start items-center gap-3 h-[70px] w-[195px] bg-white px-3 rounded-[35px] font-bold text-xl text-[#285C93] shadow-md transition-all hover:scale-105 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
           onClick={handlePrev}
           disabled={currentPage === 1 && !onPrev}
@@ -85,6 +86,7 @@ export const Pagination: React.FC<PaginationProps> = ({
 
         {/* Next Button */}
         <button
+          type="button"
           className="flex justify-end items-center gap-3 h-[70px] w-[195px] bg-white px-3 rounded-[35px] font-bold text-xl text-[#285C93] shadow-md transition-all hover:scale-105 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
           onClick={handleNext}
           disabled={currentPage === numberOfPages && !onNext}

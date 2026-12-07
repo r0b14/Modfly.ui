@@ -355,7 +355,7 @@ function InstallationPt() {
           </p>
           <div className="doc-meta">
             <div className="doc-meta-item">
-              Versão <b>0.1.0</b>
+              Versão <b>1.1.0</b>
             </div>
             <div className="doc-meta-item">
               Atualizado <b>27 Mai 2026</b>
@@ -768,7 +768,7 @@ function InstallationEn() {
           </p>
           <div className="doc-meta">
             <div className="doc-meta-item">
-              Version <b>0.1.0</b>
+              Version <b>1.1.0</b>
             </div>
             <div className="doc-meta-item">
               Updated <b>27 May 2026</b>

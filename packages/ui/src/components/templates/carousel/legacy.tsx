@@ -134,6 +134,7 @@ export const CarouselLegacy: React.FC<CarouselLegacyProps> = ({
       <div className="flex gap-4 mb-10">
         {items.map((_, index) => (
           <button
+            type="button"
             key={index}
             className={`w-4 h-4 rounded-full transition-all duration-300 ${
               index === slideNow ? "bg-[#285C93] scale-125" : "bg-gray-300 hover:bg-gray-400"

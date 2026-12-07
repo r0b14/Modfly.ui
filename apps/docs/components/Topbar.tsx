@@ -92,7 +92,7 @@ export function Topbar() {
       <div className="ml-auto flex items-center gap-2 shrink-0">
         <span className="hidden md:inline-flex font-jetbrains text-[11px] py-[5px] px-[10px] rounded-full border border-rule bg-[var(--paper)] text-[var(--ink-2)] items-center gap-1.5 mono">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
-          npm · @modfly/ui · v0.1.0
+          npm · @modfly/ui · v1.1.0
         </span>
         <a
           href="https://github.com/r0b14/Modfly.ui"

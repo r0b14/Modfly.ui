@@ -29,12 +29,15 @@
 | [`plano-acao-biblioteca.md`](projeto/plano-acao-biblioteca.md) | Plano de ação geral do projeto: nome, identidade, fases, custos e roadmap de publicação. |
 | [`fluxo-saudavel-componentes.md`](projeto/fluxo-saudavel-componentes.md) | Decisão de arquitetura sobre o fluxo correto entre curso, Storybook, `packages/ui` e site público de docs. |
 | [`issues-v1-roadmap.md`](projeto/issues-v1-roadmap.md) | Issues estruturadas para o lançamento da v1.0.0 (infraestrutura, migração, documentação). |
+| [`entrega-v1.1.md`](projeto/entrega-v1.1.md) | Relatório da v1.1: escopo, evidências, limites e publicação npm. |
+| [`migracao-v1.1.md`](projeto/migracao-v1.1.md) | Mudanças de API e de consumo para cursos existentes. |
 | [`faq-basic-projetestack.md`](projeto/faq-basic-projetestack.md) | Perguntas frequentes sobre o funcionamento da lib e do processo de migração. |
 
 ## `integracoes/` — Integração com a API AVAMEC
 
 | Documento | Conteúdo |
 |---|---|
+| [`avamec-v1.1.md`](integracoes/avamec-v1.1.md) | Contrato atual do `@modfly/ui-avamec`: adaptadores, persistência, falhas e homologação. |
 | [`avamec-padrao-payload-api-questoes.md`](integracoes/avamec-padrao-payload-api-questoes.md) | Padrão de payload JSON para submissão de respostas de atividades à API AVAMEC. |
 | [`avamec-diagnostico-persistencia-questoes.md`](integracoes/avamec-diagnostico-persistencia-questoes.md) | Diretrizes técnicas para diagnosticar problemas de persistência de estado das questões (seleção, feedback, botão de envio). |
 | [`avamec-persistence-service-recomendacao.md`](integracoes/avamec-persistence-service-recomendacao.md) | Proposta de um `PersistenceService` unificado para reconciliar `BridgeRestApi` e `localStorage`. |
