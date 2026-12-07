@@ -1,18 +1,34 @@
-import type { MetadataRoute } from 'next';
-import catalog from '@/generated/catalog.json';
-import { guideSlugs } from '@/content/guides';
-import { locales, siteUrl } from '@/lib/i18n';
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/site";
+import { ALL_COMPONENTS, GETTING_STARTED_STEPS } from "@/lib/routes";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    '',
-    '/docs/components',
-    ...catalog.map((item) => `/docs/components/${item.slug}`),
-    ...guideSlugs.map((slug) => `/docs/getting-started/${slug}`),
+  const lastModified = new Date();
+
+  const home: MetadataRoute.Sitemap = [
+    {
+      url: siteConfig.url,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
   ];
-  return paths.flatMap((path) =>
-    locales.map((lang) => ({
-      url: `${siteUrl}/${lang}${path}`,
-      alternates: { languages: { 'pt-BR': `${siteUrl}/pt${path}`, en: `${siteUrl}/en${path}` } },
-    })),
+
+  const gettingStarted: MetadataRoute.Sitemap = GETTING_STARTED_STEPS.map(
+    (step) => ({
+      url: `${siteConfig.url}/docs/getting-started/${step.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }),
   );
+
+  const components: MetadataRoute.Sitemap = ALL_COMPONENTS.map((component) => ({
+    url: `${siteConfig.url}/docs/components/${component.slug}`,
+    lastModified,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  return [...home, ...gettingStarted, ...components];
 }

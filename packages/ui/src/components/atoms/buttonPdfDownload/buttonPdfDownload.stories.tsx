@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ButtonPdfDownload } from "@modfly/ui";
+import { ButtonPdfDownload } from "./index";
 
 const meta: Meta<typeof ButtonPdfDownload> = {
   title: "Atoms/ButtonPdfDownload",

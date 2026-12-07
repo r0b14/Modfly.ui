@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ListModule } from "@modfly/ui";
+import { ListModule } from "./index";
 
 const meta: Meta<typeof ListModule> = {
   title: "Molecules/ListModule",

@@ -2,7 +2,7 @@
 
 Atividades React com avaliação, estado compartilhado e persistência explícita.
 
-> **v1.1.0 em preparação.** A publicação npm e a homologação real são etapas externas de lançamento. Antes da publicação, use os tarballs ou o ambiente local do [monorepo](../../README.md#desenvolvimento).
+> **v1.1.0 em preparação.** A publicação npm e a homologação real são etapas externas de lançamento. Antes da publicação, use os tarballs ou o ambiente local do [monorepo](../../README.md#início-rápido).
 
 [Exemplo](#exemplo) · [Adaptadores](#adaptadores) · [Formatos](#formatos) · [Persistência](#persistência-e-migração) · [Documentação](#documentação)
 
@@ -74,7 +74,7 @@ O envio separa **resultado binário** de **respostas detalhadas**. Erros remotos
 
 ## Documentação
 
-[Guia PT](https://modfly.design/pt/docs/getting-started/avamec) · [Guide EN](https://modfly.design/en/docs/getting-started/avamec) · [Contrato e homologação](../../docs/integracoes/avamec-v1.1.md) · [Status da release](../../docs/projeto/entrega-v1.1.md)
+[Site](https://modfly.design) · [Contrato e homologação](../../docs/integracoes/avamec-v1.1.md) · [Status da release](../../docs/projeto/entrega-v1.1.md)
 
 Os domínios públicos ainda dependem da configuração de publicação. Homologação real é uma condição de lançamento, não uma consequência dos testes com simulador.
 

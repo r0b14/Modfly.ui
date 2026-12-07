@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Exclamation } from "@modfly/ui";
+import { Exclamation } from "./index";
 
 const meta: Meta<typeof Exclamation> = {
   title: "Atoms/Exclamation",

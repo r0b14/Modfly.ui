@@ -1,4 +1,17 @@
-import React, { useState, ReactNode, useRef, useLayoutEffect, useEffect, useId } from 'react';
+import React, { useState, ReactNode, useId, useRef, useLayoutEffect, useEffect } from 'react';
+
+export { TooltipLegacy } from './legacy';
+export type { TooltipLegacyProps } from './legacy';
+
+// Redesign GFD (2026-07): balão azul-claro com borda arredondada e rabinho
+// arredondado (path exportado do Figma, nó "Polygon 4" — cópia em assets/tooltipTail.svg).
+const TAIL_WIDTH = 32;
+const TAIL_HEIGHT = 31;
+const TAIL_PATH =
+  'M19.4406 27.9777C17.9292 30.778 13.9117 30.778 12.4004 27.9777L0.485042 5.89978C-0.953271 3.23475 0.976715 1.16519e-06 4.0051 1.40425e-06L27.8359 3.28547e-06C30.8643 3.52453e-06 32.7943 3.23474 31.356 5.89977L19.4406 27.9777Z';
+// A borda de 8px na cor do fundo reproduz o stroke externo do Figma;
+// o rabinho fica 8px sobreposto a ela e projeta o restante para fora.
+const TAIL_OVERHANG = TAIL_HEIGHT - 8;
 
 export interface TooltipProps {
   content: string | ReactNode;
@@ -10,6 +23,8 @@ export interface TooltipProps {
   height?: number;
   bgColor?: string;
   reference?: string | ReactNode;
+  /** Exibe o rabinho do balão (variante "container" do Figma usa false) */
+  showArrow?: boolean;
 }
 
 export const Tooltip: React.FC<TooltipProps> = ({
@@ -19,12 +34,13 @@ export const Tooltip: React.FC<TooltipProps> = ({
   width,
   widthMobile,
   height,
-  bgColor = '#FFDB70',
+  bgColor = '#D1F1FF',
   reference,
+  showArrow = true,
 }) => {
-  const tooltipId = useId();
-  const patternId = useId();
+  const id = useId();
   const [isVisible, setIsVisible] = useState(false);
+  const [isBelow, setIsBelow] = useState(false);
   const [tooltipPosition, setTooltipPosition] = useState({ left: 0, top: 0, transform: '' });
   const [arrowPosition, setArrowPosition] = useState({ left: '50%' });
   const triggerRef = useRef<HTMLSpanElement>(null);
@@ -56,7 +72,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
     const tooltipHeight = tooltipRef.current.offsetHeight;
 
     const margin = 16; // Margem de segurança
-    const arrowHeight = 34;
+    const arrowHeight = showArrow ? TAIL_OVERHANG : 0;
     const spacing = 10; // Espaçamento entre trigger e tooltip
 
     let left = 0;
@@ -94,8 +110,8 @@ export const Tooltip: React.FC<TooltipProps> = ({
     let arrowLeft = triggerCenter - tooltipLeft;
 
     // Garantir que a seta não saia dos limites do tooltip
-    const arrowMinPosition = 19;
-    const arrowMaxPosition = tooltipWidth - 19;
+    const arrowMinPosition = TAIL_WIDTH / 2 + 8;
+    const arrowMaxPosition = tooltipWidth - TAIL_WIDTH / 2 - 8;
 
     if (arrowLeft < arrowMinPosition) {
       arrowLeft = arrowMinPosition;
@@ -104,9 +120,11 @@ export const Tooltip: React.FC<TooltipProps> = ({
     }
 
     // Verificar se há espaço acima, senão mostrar abaixo
-    if (top < margin) {
-      top = trigger.bottom + spacing;
+    const below = top < margin;
+    if (below) {
+      top = trigger.bottom + arrowHeight + spacing;
     }
+    setIsBelow(below);
 
     // Garantir que não saia do topo ou fundo da viewport
     if (top + tooltipHeight > viewportHeight - margin) {
@@ -128,12 +146,17 @@ export const Tooltip: React.FC<TooltipProps> = ({
 
     const handleResize = () => calculatePosition();
     const handleScroll = () => calculatePosition();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsVisible(false);
+    };
 
     window.addEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('scroll', handleScroll, true);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', handleScroll, true);
     };
   }, [isVisible]);
@@ -159,15 +182,16 @@ export const Tooltip: React.FC<TooltipProps> = ({
             position: 'relative',
             zIndex: 10,
           }}
-          role="button" tabIndex={0} aria-expanded={isVisible} aria-describedby={isVisible ? tooltipId : undefined}
-          onFocus={() => setIsVisible(true)} onBlur={() => setIsVisible(false)}
-          onKeyDown={e => { if (e.key === "Escape") setIsVisible(false); else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setIsVisible(v => !v); } }}
-          onClick={() => setIsVisible(v => !v)}
+          tabIndex={0}
+          aria-describedby={isVisible ? id : undefined}
           onMouseEnter={() => setIsVisible(true)}
           onMouseLeave={() => setIsVisible(false)}
+          onFocus={() => setIsVisible(true)}
+          onBlur={() => setIsVisible(false)}
         >
           {text}
           <svg
+            aria-hidden
             style={{
               position: 'absolute',
               left: 0,
@@ -178,7 +202,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             }}
           >
             <pattern
-              id={patternId}
+              id={`${id}-underline`}
               x="0"
               y="0"
               width="8"
@@ -187,19 +211,22 @@ export const Tooltip: React.FC<TooltipProps> = ({
             >
               <circle cx="1.5" cy="1.5" r="1.5" fill="#285C93" />
             </pattern>
-            <rect x="0" y="0" width="100%" height="3" fill={`url(#${patternId})`} />
+            <rect x="0" y="0" width="100%" height="3" fill={`url(#${id}-underline)`} />
           </svg>
         </span>
 
         {isVisible && (
           <div
-            ref={tooltipRef} id={tooltipId} role="tooltip"
+            ref={tooltipRef}
+            id={id}
+            role="tooltip"
             style={{
               position: 'fixed',
               zIndex: 50,
               left: `${tooltipPosition.left}px`,
               top: `${tooltipPosition.top}px`,
               transform: tooltipPosition.transform,
+              filter: 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18))',
             }}
             onMouseEnter={() => setIsVisible(true)}
             onMouseLeave={() => setIsVisible(false)}
@@ -214,15 +241,14 @@ export const Tooltip: React.FC<TooltipProps> = ({
 
             <div
               style={{
-                borderRadius: '12px',
-                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-                filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))',
+                borderRadius: '8px',
+                border: `8px solid ${bgColor}`,
                 position: 'relative',
                 width: `${getResponsiveWidth()}px`,
                 height: 'auto',
                 maxHeight: typeof window !== 'undefined' && window.innerHeight <= 1024 ? '80vh' : height ? `${height}px` : 'none',
-                minHeight: '103px',
-                padding: typeof window !== 'undefined' && window.innerWidth <= 425 ? '12px' : typeof window !== 'undefined' && window.innerWidth <= 768 ? '16px' : '20px',
+                minHeight: '81px',
+                padding: typeof window !== 'undefined' && window.innerWidth <= 425 ? '10px' : typeof window !== 'undefined' && window.innerWidth <= 768 ? '14px' : '16px',
                 background: bgColor,
                 boxSizing: 'border-box',
                 overflowY: 'auto',
@@ -266,22 +292,24 @@ export const Tooltip: React.FC<TooltipProps> = ({
               )}
             </div>
 
-            <svg
-              width="38"
-              height="34"
-              viewBox="0 0 38 34"
-              xmlns="http://www.w3.org/2000/svg"
-              style={{
-                position: 'absolute',
-                bottom: '-30px',
-                left: arrowPosition.left,
-                transform: 'translateX(-50%)',
-                zIndex: 51,
-              }}
-              aria-hidden
-            >
-              <path d="M19 34 L38 0 H0 Z" fill={bgColor} />
-            </svg>
+            {showArrow && (
+              <svg
+                width={TAIL_WIDTH}
+                height={TAIL_HEIGHT}
+                viewBox={`0 0 ${TAIL_WIDTH} ${TAIL_HEIGHT}`}
+                xmlns="http://www.w3.org/2000/svg"
+                style={{
+                  position: 'absolute',
+                  [isBelow ? 'top' : 'bottom']: `-${TAIL_OVERHANG}px`,
+                  left: arrowPosition.left,
+                  transform: `translateX(-50%)${isBelow ? ' rotate(180deg)' : ''}`,
+                  zIndex: 51,
+                }}
+                aria-hidden
+              >
+                <path d={TAIL_PATH} fill={bgColor} />
+              </svg>
+            )}
           </div>
         )}
       </span>

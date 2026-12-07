@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { TextWithImageBox } from "@modfly/ui";
+import { TextWithImageBox } from "./index";
 
 const meta: Meta<typeof TextWithImageBox> = {
   title: "Templates/TextWithImageBox",

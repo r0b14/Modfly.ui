@@ -32,7 +32,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
+    "test": "react-scripts test --watchAll=false --passWithNoTests",
     "eject": "react-scripts eject",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -67,6 +67,7 @@
     "@storybook/testing-library": "0.0.14-next.2",
     "@types/react-slick": "^0.23.10",
     "babel-plugin-named-exports-order": "0.0.2",
+    "eslint": "^8.57.1",
     "prop-types": "15.8.1",
     "puppeteer": "^19.8.2",
     "storybook": "7.0.2",

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { UnityBanner } from "@modfly/ui";
+import { UnityBanner } from "./index";
 
 const meta: Meta<typeof UnityBanner> = {
   title: "Templates/UnityBanner",

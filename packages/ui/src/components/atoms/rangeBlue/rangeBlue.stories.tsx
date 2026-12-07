@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { RangeBlue } from "@modfly/ui";
+import { RangeBlue } from "./index";
 
 const meta: Meta<typeof RangeBlue> = {
   title: "Atoms/RangeBlue",

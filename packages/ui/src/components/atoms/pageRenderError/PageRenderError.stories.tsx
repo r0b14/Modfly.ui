@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { PageRenderError } from "@modfly/ui";
+import { PageRenderError } from "./index";
 const meta: Meta<typeof PageRenderError> = { title: 'Atoms/PageRenderError', component: PageRenderError, tags: ['autodocs'] };
 export default meta;
 type Story = StoryObj<typeof PageRenderError>;

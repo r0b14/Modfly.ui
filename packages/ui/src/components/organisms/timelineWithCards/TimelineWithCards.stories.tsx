@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { TimelineWithCards } from "@modfly/ui";
+import { TimelineWithCards } from "./index";
 
 const meta: Meta<typeof TimelineWithCards> = {
   title: "Organisms/TimelineWithCards",

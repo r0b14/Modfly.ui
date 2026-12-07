@@ -19,7 +19,6 @@ export const MiniCards: React.FC<MiniCardProps> = ({ cardsData }) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-
   const getTopImage = (tipo: number) => {
     return tipo === 1 ? topBlue : topGreen;
   };
@@ -55,24 +54,25 @@ export const MiniCards: React.FC<MiniCardProps> = ({ cardsData }) => {
                   className="w-full h-auto rounded-t-[20px]"
                 />
               </div>
-
+              
               <h3 className="text-center leading-tight text-[20px] md:text-[24px] font-bold text-[#F9F5C1] px-4 mt-4 mb-4">
                 {nome}
               </h3>
-
+              
               <div className="flex justify-center px-4 mb-3 flex-1 items-center">
-                <img
-                  src={imagemURL}
+                <img 
+                  src={imagemURL} 
                   alt={nome}
                   className="max-w-[200px] w-full h-auto object-contain"
                 />
               </div>
 
-              <button type="button"
-                className="absolute left-1/2 transform -translate-x-1/2 bottom-[-30px] focus:outline-none z-10 transition-transform hover:scale-110 active:scale-95"
+              <button
+                type="button"
+                className="absolute left-1/2 transform -translate-x-1/2 bottom-[-30px] rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-[#285C93] z-10 transition-transform hover:scale-110 active:scale-95"
                 onClick={() => handleToggle(index)}
-                aria-label={`${openIndex === index ? "Recolher" : "Expandir"} ${nome}`}
                 aria-expanded={openIndex === index}
+                aria-label={`${openIndex === index ? "Fechar" : "Abrir"}: ${nome}`}
               >
                 <ButtonImage
                   aria-hidden="true"
@@ -81,9 +81,9 @@ export const MiniCards: React.FC<MiniCardProps> = ({ cardsData }) => {
               </button>
             </div>
 
-            <div
+            <div 
               className={`overflow-hidden transition-all duration-500 ease-in-out w-full ${
-                openIndex === index ? 'max-h-[500px] opacity-100 mt-10' : 'max-h-0 opacity-0 mt-0'
+                openIndex === index ? 'max-h-[500px] opacity-100 mt-10' : 'max-h-0 opacity-0 mt-0 invisible'
               }`}
             >
               <div className={`p-6 text-black ${getTextBackgroundColor(tipo)} shadow-md rounded-[20px] w-full text-center`}>

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ReferenceModal } from "@modfly/ui";
+import { ReferenceModal } from "./index";
 
 const meta: Meta<typeof ReferenceModal> = {
   title: "Molecules/ReferenceModal",

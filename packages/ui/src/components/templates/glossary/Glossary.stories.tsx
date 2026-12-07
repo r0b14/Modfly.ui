@@ -1,10 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Glossary } from "@modfly/ui";
+import { Glossary } from "./index";
 
 const meta: Meta<typeof Glossary> = {
   title: "Templates/Glossary",
   component: Glossary,
   tags: ["autodocs"],
+  decorators: [
+    (Story) => (
+      <p style={{ maxWidth: 640, margin: "0 auto", padding: "24px 0 200px", lineHeight: 1.7 }}>
+        Nas escolas, a prática de <Story /> convida estudantes, famílias e educadores a construir
+        juntos uma resposta para o conflito.
+      </p>
+    ),
+  ],
 };
 
 export default meta;

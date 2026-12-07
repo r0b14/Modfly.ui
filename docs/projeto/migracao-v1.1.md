@@ -8,7 +8,7 @@ O pacote declara React 18.2 ou React 19 como peers. O ambiente do monorepo e a C
 
 `Citation` recebe `title`, `text`, `children` e `variant`; `author` nunca fez parte da API implementada. O exemplo antigo do README estava incorreto.
 
-`Carousel.numberOfItems` continua aceito por compatibilidade, mas a navegação usa `items.length`, evitando páginas vazias. `ReferenceModal` usa diálogo nativo com Escape e restauração de foco. Botões da biblioteca usam `type="button"` para não enviar formulários do consumidor por acidente.
+`ButtonLink`, `Tooltip`, `Cards`, `CardFlip`, `Quotes` e `Carousel` têm API nova. Para manter o comportamento anterior, importe a versão com sufixo `Legacy`, como `CarouselLegacy`. `ReferenceModal` fecha com Escape e devolve o foco ao acionador. Botões da biblioteca usam `type="button"` para não enviar formulários do consumidor por acidente.
 
 ## Questões
 
@@ -20,6 +20,6 @@ O novo pacote não é uma troca direta de imports do legado. Consulte [o guia AV
 
 ## Fontes e documentação
 
-`packages/ui` e `packages/ui-avamec` são as fontes consumíveis. Docs e Storybook importam os pacotes. `pnpm docs:generate` atualiza as páginas e demos do catálogo core; não edite arquivos em `apps/docs/generated` manualmente.
+`packages/ui` e `packages/ui-avamec` são as fontes consumíveis. O Storybook e o curso-template consomem esses pacotes. As páginas de `apps/docs` são escritas à mão, conforme o [padrão de documentação](../front/padrao-documentacao-componentes.md).
 
 Os diretórios legados permanecem privados como referência. `rangeBlue`/`rangeGreen`, variantes de IndentCitation e `CaseStudy` já consolidam componentes que tinham diretórios duplicados. Logos, layout institucional e infográficos permanecem específicos de curso.

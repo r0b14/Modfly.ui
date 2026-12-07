@@ -75,7 +75,7 @@ export const Figure: React.FC<FigureProps> = ({
           <ImageFallback
             maxWidth={maxWidth}
             src={finalImgSrc}
-            fallback={imgFb}
+            fallback={imgFb || finalImgSrc}
             imgCenter
           />
         </div>

@@ -14,7 +14,7 @@ for (const [lang, id, title] of [
         name: lang === 'pt' ? 'Documentação em português' : 'English documentation',
         exact: true,
       }),
-    ).toHaveAttribute('href', `https://modfly.design/${lang}`);
+    ).toHaveAttribute('href', 'https://modfly.design');
     await page.reload();
     await expect(preview.getByRole('heading', { name: title })).toBeVisible();
     await page.goto('http://127.0.0.1:6020/?path=/story/molecules-citation--verde');

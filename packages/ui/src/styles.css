@@ -1,3 +1,4 @@
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -7,6 +8,9 @@
     outline-offset: 3px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  :where([class]) { scroll-behavior: auto !important; }
+  :where([class]) {
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,7 +1,7 @@
 import React from 'react';
-import img1 from './assets/img1.svg?url';
-import img2 from './assets/img2.svg?url';
-import img3 from './assets/img3.svg?url';
+import Img1 from './assets/img1.svg';
+import Img2 from './assets/img2.svg';
+import Img3 from './assets/img3.svg';
 
 export interface HistoryTopicsProps {
   text1: string;
@@ -24,14 +24,14 @@ export const HistoryTopics: React.FC<HistoryTopicsProps> = ({
   text333,
   lineColor = "#6CA3E8"
 }) => {
-
+  
   return (
     <div className="w-full max-w-[1250px] mx-auto my-10 px-4">
       {/* Geração 1 */}
       <div className="flex items-center relative z-10">
         <div className="sm:border-b-4 border-dashed hidden sm:block w-[10%]" style={{ borderBottomColor: lineColor }} />
         <div className="flex justify-start items-center ml-4">
-          <img src={img1} alt="" className="w-12 h-12 mr-4 shrink-0" />
+          <Img1 aria-hidden="true" className="w-12 h-12 mr-4 shrink-0" />
           <p className="text-[#333333]">
             <strong className="text-[#285C93]">A primeira geração,</strong> {text1}
           </p>
@@ -40,7 +40,7 @@ export const HistoryTopics: React.FC<HistoryTopicsProps> = ({
 
       {/* Linha Vertical e Conteúdo Intermediário */}
       <div className="sm:border-l-4 border-dashed ml-[5%] pl-[5%] py-10 my-[-20px] relative z-0" style={{ borderLeftColor: lineColor }}>
-
+        
         {/* Detalhe 1.1 */}
         <div className="flex items-center my-10">
           <div className="sm:border-b-4 border-dashed hidden sm:block w-[15%]" style={{ borderBottomColor: lineColor }} />
@@ -54,7 +54,7 @@ export const HistoryTopics: React.FC<HistoryTopicsProps> = ({
         <div className="flex items-center my-10">
           <div className="sm:border-b-4 border-dashed hidden sm:block w-[5%]" style={{ borderBottomColor: lineColor }} />
           <div className="flex justify-start items-center ml-4">
-            <img src={img2} alt="" className="w-12 h-12 mr-4 shrink-0" />
+            <Img2 aria-hidden="true" className="w-12 h-12 mr-4 shrink-0" />
             <p className="text-[#333333]">
               <strong className="text-[#285C93]">A segunda geração,</strong> {text2}
             </p>
@@ -74,7 +74,7 @@ export const HistoryTopics: React.FC<HistoryTopicsProps> = ({
         <div className="flex items-center my-10">
           <div className="sm:border-b-4 border-dashed hidden sm:block w-[5%]" style={{ borderBottomColor: lineColor }} />
           <div className="flex justify-start items-center ml-4">
-            <img src={img3} alt="" className="w-12 h-12 mr-4 shrink-0" />
+            <Img3 aria-hidden="true" className="w-12 h-12 mr-4 shrink-0" />
             <p className="text-[#333333]">
               <strong className="text-[#285C93]">A terceira geração,</strong> {text3}
             </p>

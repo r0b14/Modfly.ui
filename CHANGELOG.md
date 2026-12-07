@@ -5,10 +5,11 @@
 ### Biblioteca
 
 - CSS compilado exportado em `@modfly/ui/styles.css` e distribuição com assets incorporados.
-- SVGs de componente e URLs com contratos distintos e tipados.
+- SVGs incorporados como componentes React tipados.
 - `PageRenderError` promovido do legado; API de componentes e tipos mantida no índice público.
 - Accordion, cartões, glossário, tooltip e modal com melhorias de teclado e identificação acessível.
-- Carousel usa a quantidade real de itens; Carousel e Slider se adaptam ao espaço disponível.
+- `ButtonLink`, `Tooltip`, `Cards`, `CardFlip`, `Quotes` e `Carousel` com visual e API novos; as versões anteriores seguem exportadas com o sufixo `Legacy`.
+- Accordion, LearningBlock, Minibanner, Glossary e Container redesenhados.
 - Estados iniciais estáveis para SSR e correções de imagens e layouts estreitos.
 
 ### Atividades
@@ -21,9 +22,9 @@
 ### Ferramentas e documentação
 
 - CLI `modfly init/list/add`, catálogo versionado, código editável, assets portáveis e tratamento de conflitos.
-- Documentação renderiza o pacote real; API e exemplos derivados de tipos e stories.
-- README com índice estável, trilhas de leitura, exemplos, arquitetura, evidências e estado de publicação; READMEs dos três pacotes e central técnica atualizados.
-- Site com 102 páginas em português e inglês, busca, navegação acessível, metadados e Storybook com apresentação bilíngue.
+- READMEs dos pacotes e documentação técnica atualizados.
+- Site em português e inglês e Storybook com apresentação bilíngue.
+- Publicação do site e do Storybook em VPS com Docker.
 - Aula de exemplo consome os novos pacotes.
 - CI com lint, tipos, builds, testes de comportamento, navegador e consumidores externos.
 

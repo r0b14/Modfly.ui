@@ -1,35 +1,124 @@
-import React, { useEffect, useRef, useState } from 'react';
-import arrowIcon from './assets/arrow.svg?url';
-export interface CarouselProps {
-  items: React.ReactNode[];
-  /** Compatibilidade: a navegação usa items.length para evitar slides vazios. */
-  numberOfItems?: number;
-  bgImages?: string[];
-  bgColor?: string;
-  bgPosition?: string[];
+import React, { useState } from 'react';
+
+export { CarouselLegacy } from './legacy';
+export type { CarouselLegacyProps } from './legacy';
+
+// Redesign EDC (2026-07): cada slide é um card colorido com fundo decorativo
+// (tubos/setas ilustrados nos cantos), seta de navegação sobreposta nas bordas
+// e paginação por pontos. SVGs renderizados como componentes React via SVGR.
+import CardBlue from './assets/cardBlue.svg';
+import CardOrange from './assets/cardOrange.svg';
+import CardGreen from './assets/cardGreen.svg';
+import Arrow from './assets/arrow.svg';
+
+type Svg = React.FC<React.SVGProps<SVGSVGElement>>;
+
+const CARD_BY_SCHEME: Record<'blue' | 'orange' | 'green', Svg> = {
+  blue: CardBlue,
+  orange: CardOrange,
+  green: CardGreen,
+};
+
+const ARROW_COLOR_BY_SCHEME: Record<'blue' | 'orange' | 'green', string> = {
+  blue: '#285C93',
+  orange: '#DD6F2F',
+  green: '#2D9522',
+};
+
+export interface CarouselItem {
+  content: React.ReactNode;
+  colorScheme?: 'blue' | 'orange' | 'green';
 }
-export const Carousel: React.FC<CarouselProps> = ({ items, bgImages, bgColor = 'transparent', bgPosition = [] }) => {
-  const [index, setIndex] = useState(0);
-  const viewport = useRef<HTMLDivElement>(null);
-  const current = Math.min(index, Math.max(0, items.length - 1));
-  useEffect(() => {
-    const element = viewport.current;
-    if (!element) return;
-    const sync = () => element.scrollTo({ left: current * element.clientWidth, behavior: 'auto' });
-    sync();
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(sync); observer.observe(element); return () => observer.disconnect();
-  }, [current, items.length]);
-  if (!items.length) return null;
-  const go = (next: number) => setIndex(Math.max(0, Math.min(next, items.length - 1)));
-  return <section aria-roledescription="carrossel" aria-label="Conteúdo da aula" className="w-full min-w-0 my-10" style={{ backgroundColor: bgColor, backgroundImage: bgImages?.[current] ? `url(${bgImages[current]})` : undefined, backgroundPosition: bgPosition[current] ?? 'center', backgroundSize: 'cover' }}>
-    <div ref={viewport} className="flex w-full overflow-hidden" onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); go(current + (e.key === 'ArrowRight' ? 1 : -1)); } }} tabIndex={0} aria-label="Slides; use as setas para navegar">
-      {items.map((item, i) => <div key={i} className="w-full shrink-0 min-w-0 p-4 sm:p-8" role="group" aria-roledescription="slide" aria-label={`${i + 1} de ${items.length}`} aria-hidden={i !== current} style={{ visibility: i === current ? 'visible' : 'hidden' }}>{item}</div>)}
+
+export interface CarouselProps {
+  items: CarouselItem[];
+}
+
+export const Carousel: React.FC<CarouselProps> = ({ items }) => {
+  const [slideNow, setSlideNow] = useState(0);
+
+  const goToSlide = (index: number) => setSlideNow(index);
+  const nextSlide = () => slideNow < items.length - 1 && goToSlide(slideNow + 1);
+  const prevSlide = () => slideNow > 0 && goToSlide(slideNow - 1);
+
+  const currentArrowColor = ARROW_COLOR_BY_SCHEME[items[slideNow]?.colorScheme ?? 'blue'];
+
+  return (
+    <div className="flex flex-col items-center w-full my-10 px-4">
+      <div className="relative overflow-hidden w-full" style={{ maxWidth: '1200px' }}>
+        <div
+          className="flex transition-transform duration-500 ease-in-out"
+          style={{ transform: `translateX(-${slideNow * 100}%)` }}
+        >
+          {items.map(({ content, colorScheme = 'blue' }, index) => {
+            const Card = CARD_BY_SCHEME[colorScheme];
+
+            return (
+              <div
+                key={index}
+                className="flex-shrink-0 w-full"
+                aria-hidden={index !== slideNow}
+                style={{
+                  visibility: index === slideNow ? 'visible' : 'hidden',
+                  transition: 'visibility 0.5s',
+                }}
+              >
+                <div className="relative rounded-xl overflow-hidden min-h-[200px] flex items-center">
+                  <Card
+                    aria-hidden="true"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 w-full h-full"
+                  />
+                  <div className="relative z-10 flex-1 flex justify-center px-14 sm:px-20 py-10 text-center">
+                    {content}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={prevSlide}
+          disabled={slideNow === 0}
+          aria-label="Slide anterior"
+          className="absolute left-0 top-1/2 -translate-y-1/2 z-20 p-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#285C93] transition-transform hover:scale-110 disabled:opacity-30 disabled:cursor-not-allowed"
+          style={{ color: currentArrowColor }}
+        >
+          <Arrow className="w-[15px] h-[30px] rotate-180" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          disabled={slideNow >= items.length - 1}
+          aria-label="Próximo slide"
+          className="absolute right-0 top-1/2 -translate-y-1/2 z-20 p-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#285C93] transition-transform hover:scale-110 disabled:opacity-30 disabled:cursor-not-allowed"
+          style={{ color: currentArrowColor }}
+        >
+          <Arrow className="w-[15px] h-[30px]" />
+        </button>
+      </div>
+
+      {items.length > 1 && (
+        <div className="flex gap-3 mt-6">
+          {items.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => goToSlide(index)}
+              aria-label={`Ir para slide ${index + 1}`}
+              aria-current={index === slideNow ? 'true' : undefined}
+              className="p-1"
+            >
+              <span
+                className="block w-3 h-3 rounded-full transition-opacity duration-300"
+                style={{ background: '#3A584E', opacity: index === slideNow ? 1 : 0.5 }}
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
-    <div className="flex flex-wrap items-center justify-center gap-3 p-4">
-      <button type="button" onClick={() => go(current - 1)} disabled={current === 0} aria-label="Slide anterior" className="p-3 disabled:opacity-30"><img src={arrowIcon} alt="" className="w-4 h-6 rotate-180" /></button>
-      {items.map((_, i) => <button type="button" key={i} aria-label={`Ir para slide ${i + 1}`} aria-current={i === current ? 'step' : undefined} onClick={() => go(i)} className="w-8 h-8 rounded-full border" style={{ background: i === current ? '#285c93' : '#fff', color: i === current ? '#fff' : '#285c93' }}>{i + 1}</button>)}
-      <button type="button" onClick={() => go(current + 1)} disabled={current === items.length - 1} aria-label="Próximo slide" className="p-3 disabled:opacity-30"><img src={arrowIcon} alt="" className="w-4 h-6" /></button>
-    </div>
-  </section>;
+  );
 };

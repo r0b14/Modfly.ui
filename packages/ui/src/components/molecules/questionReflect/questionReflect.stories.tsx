@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { QuestionReflect } from "@modfly/ui";
+import { QuestionReflect } from "./index";
 
 const meta: Meta<typeof QuestionReflect> = {
   title: "Molecules/QuestionReflect",

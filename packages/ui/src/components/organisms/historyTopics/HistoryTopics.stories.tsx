@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { HistoryTopics } from "@modfly/ui";
+import { HistoryTopics } from "./index";
 
 const meta: Meta<typeof HistoryTopics> = {
   title: "Organisms/HistoryTopics",

@@ -1,0 +1,42 @@
+# Site e Storybook na VPS. Uso: pnpm vps:up (na raiz do repositório).
+name: modfly
+
+services:
+  docs:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: docs
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://modfly.design}
+    image: modfly-docs
+    container_name: modfly-docs
+    restart: unless-stopped
+    init: true
+    # Só localhost: quem expõe para a internet é o Caddy do sistema.
+    ports:
+      - 127.0.0.1:${DOCS_PORT:-12310}:3000
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+    mem_limit: 512m
+    cpus: 1
+
+  storybook:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: storybook
+    image: modfly-storybook
+    container_name: modfly-storybook
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:${STORYBOOK_PORT:-12311}:80
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+    mem_limit: 64m
+    cpus: 0.25

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { IndentCitationTitle } from "@modfly/ui";
+import { IndentCitationTitle } from "./index";
 
 const meta: Meta<typeof IndentCitationTitle> = {
   title: "Molecules/IndentCitation/IndentCitationTitle",

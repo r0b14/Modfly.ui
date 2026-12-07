@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Slider } from "@modfly/ui";
+import { Slider } from "./index";
 
 const meta: Meta<typeof Slider> = {
   title: "Templates/Slider",

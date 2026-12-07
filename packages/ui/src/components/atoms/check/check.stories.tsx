@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Check } from "@modfly/ui";
+import { Check } from "./index";
 
 const meta: Meta<typeof Check> = {
   title: "Atoms/Check",

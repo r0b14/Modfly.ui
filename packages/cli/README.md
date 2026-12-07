@@ -1,6 +1,6 @@
 # modfly
 
-**Código editável para a sua aula.** CLI com 51 entradas de componentes React e TypeScript, incluindo dependências de código e assets portáveis.
+**Código editável para a sua aula.** CLI com 57 entradas de componentes React e TypeScript, incluindo dependências de código e assets portáveis.
 
 > **v1.1.0 em preparação.** Os comandos npm abaixo passam a funcionar após a publicação. No monorepo, execute `pnpm build` e use `node packages/cli/src/cli.mjs --help` para explorar a CLI local.
 
@@ -59,6 +59,6 @@ As edições ficam no seu projeto. Atualizar um pacote npm não atualiza automat
 
 ## Documentação
 
-[Guia PT](https://modfly.design/pt/docs/getting-started/cli) · [Guide EN](https://modfly.design/en/docs/getting-started/cli) · [Monorepo e tarballs](../../README.md#desenvolvimento) · [Evidências da release](../../docs/projeto/entrega-v1.1.md)
+[Site](https://modfly.design) · [Monorepo e tarballs](../../README.md#início-rápido) · [Evidências da release](../../docs/projeto/entrega-v1.1.md)
 
 Os domínios públicos ainda dependem da configuração de publicação registrada no relatório.

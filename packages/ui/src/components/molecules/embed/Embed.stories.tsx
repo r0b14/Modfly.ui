@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Embed } from "@modfly/ui";
+import { Embed } from "./index";
 
 const meta: Meta<typeof Embed> = {
   title: "Molecules/Embed",

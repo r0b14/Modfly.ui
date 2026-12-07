@@ -27,7 +27,7 @@ it('Accordion abre por teclado e associa painel ao gatilho', () => {
 it('ReferenceModal tem diálogo identificado e botão de fechar', () => {
   render(<ReferenceModal reference="Fonte bibliográfica">Consultar fonte</ReferenceModal>);
   fireEvent.click(screen.getByRole('button',{name:'Consultar fonte'})); expect(screen.getByRole('dialog',{name:'Referência'})).toBeVisible();
-  fireEvent.click(screen.getByRole('button',{name:'Fechar referência'})); expect(screen.queryByRole('dialog')).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Fechar'})); expect(screen.queryByRole('dialog')).toBeNull();
 });
 it('Pagination identifica a página atual e evita submissão de formulário', () => {
   render(<Pagination numberOfPages={3} currentPage={1} onPageChange={() => {}} />);

@@ -6,18 +6,12 @@ export default defineConfig({
   workers: 2,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:3020',
+    baseURL: 'http://127.0.0.1:6020',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
-    {
-      command: 'pnpm --filter docs start --port 3020',
-      url: 'http://localhost:3020',
-      reuseExistingServer: !process.env.CI,
-      timeout: 60000,
-    },
     {
       command:
         'pnpm --filter storybook exec vite preview --host 127.0.0.1 --port 6020 --outDir storybook-static',

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ButtonReference } from "@modfly/ui";
+import { ButtonReference } from "./index";
 
 const meta: Meta<typeof ButtonReference> = {
   title: "Atoms/ButtonReference",

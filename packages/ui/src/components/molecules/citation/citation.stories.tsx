@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Citation } from "@modfly/ui";
+import { Citation } from "./index";
 
 const meta: Meta<typeof Citation> = {
   title: "Molecules/Citation",

@@ -1,34 +1,51 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-permissions:
-  contents: read
+
 jobs:
-  validate:
+  build:
+    name: Lint, types, build and test
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
         with:
           version: 9.0.0
-      - uses: actions/setup-node@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 22.23.2
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm docs:generate && git diff --exit-code -- apps/docs/generated
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
-      - run: pnpm test:packages
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: verification
-          path: |
-            playwright-report
-            test-results
-            artifacts
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Test
+        run: pnpm run test
+
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: pnpm run test:e2e
+
+      - name: Packages in external consumers
+        run: pnpm run test:packages

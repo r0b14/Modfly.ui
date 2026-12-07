@@ -6,7 +6,7 @@
 
 [PR de revisão #5](https://github.com/r0b14/Modfly.ui/pull/5) · [Preview da documentação](https://modfly-docs-git-codex-modfly-v11-1f22a6-robson-thiagos-projects.vercel.app)
 
-Veja também a [entrega do site público bilíngue](entrega-site-publico.md), com evidências e condições de publicação. O preview exige login da equipe Vercel.
+> Este relatório registra a entrega do PR #5. Na integração com a branch `feat/v1.1` foram mantidos o site e os componentes redesenhados dela; as páginas, os números de testes e a geração do catálogo citados abaixo se referem àquela versão. A publicação do site segue [deploy/README.md](../../deploy/README.md).
 
 ## O que foi implementado
 
@@ -62,7 +62,7 @@ Artefatos locais: `artifacts/*.tgz`, `playwright-report/index.html`, `artifacts/
 
 ## Procedimento de publicação
 
-1. Executar instalação congelada, `pnpm docs:generate`, `pnpm check`, navegador e consumidores externos.
+1. Executar instalação congelada, `pnpm check`, navegador e consumidores externos.
 2. Publicar candidata no canal `next` pelo workflow Release; ele acrescenta sufixo `-rc.<execução>` e reconstrói o catálogo da CLI com a mesma versão.
 3. Configurar Vercel com Root Directory `apps/docs` e `apps/storybook`; cada app tem `vercel.json` que constrói suas dependências antes do app.
 4. Homologar com conta de teste: sete formatos, tentativas, refresh, restauração em outro dispositivo, falhas antes/depois do envio e dados genéricos.
