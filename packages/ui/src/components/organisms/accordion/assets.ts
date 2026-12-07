@@ -1,18 +1,12 @@
-import React from "react";
-import pceBgClosed from "./assets/pce/bgClosed.svg";
-import pceBgOpen   from "./assets/pce/bgOpen.svg";
-import pceArrow    from "./assets/pce/arrow.svg";
-
 export type CourseVariant = "pce";
 
-type SvgComponent = React.FC<React.SVGProps<SVGSVGElement>>;
-
-export interface CourseAccordionAssets {
-  bgClosed: SvgComponent;
-  bgOpen:   SvgComponent;
-  arrow:    SvgComponent;
+/** Cores do layout de cada curso. O PCE é desenhado em CSS a partir de assets/pce/preview.png. */
+export interface CourseAccordionTheme {
+  primary: string;
+  surface: string;
+  onPrimary: string;
 }
 
-export const courseAccordionAssets: Record<CourseVariant, CourseAccordionAssets> = {
-  pce: { bgClosed: pceBgClosed, bgOpen: pceBgOpen, arrow: pceArrow },
+export const courseAccordionThemes: Record<CourseVariant, CourseAccordionTheme> = {
+  pce: { primary: "#670098", surface: "#F6ECBD", onPrimary: "#F3EBBE" },
 };

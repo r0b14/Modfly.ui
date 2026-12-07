@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ArtSlice, TITLE_FONT, type ImgAsset } from "../../_shared/art";
 
 import avaliativo from "./assets/avaliativo.png";
 import artigos from "./assets/artigos.png";
@@ -16,7 +17,7 @@ import minifaixaCianoEscuro from "./assets/minifaixa-cianoEscuro.svg";
 import minifaixaLaranja from "./assets/minifaixa-laranja.png";
 import minifaixaLaranjaEscuro from "./assets/minifaixa-laranjaEscuro.svg";
 import minifaixaVerde from "./assets/minifaixa-verde.png";
-import minifeixaVerdeEscuro from "./assets/minifaixa-verdeEscuro.svg";
+import minifaixaVerdeEscuro from "./assets/minifaixa-verdeEscuro.svg";
 import minifaixaVerde2 from "./assets/minifaixa-verde2.svg";
 import minifaixaMarrom from "./assets/minifaixa-marrom.png";
 import minifaixaAzulEscuro from "./assets/minifaixaazulescuro.svg";
@@ -39,63 +40,113 @@ import minifaixaazulEDC from "./assets/minifaixaEDC4.svg";
 import parapraticarEDC from "./assets/parapraticarEDC.svg";
 import atividadeavaliativaEDC from "./assets/atividadeavaliativaEDC.svg";
 
-/**
- * Todo asset importado de `.svg` neste pacote é transformado em componente React pelo
- * SVGR (esbuild-plugin-svgr, sem filtro por arquivo) — nunca é uma URL. Os `.png`
- * continuam sendo URL normalmente. Como o mapa de variantes abaixo mistura os dois tipos,
- * `AssetBg` decide em tempo de execução como renderizar cada um.
- */
-type ImgAsset = string | React.FC<React.SVGProps<SVGSVGElement>>;
+/** Texto escuro no tom de cada família; branco só onde o fundo garante a leitura. */
+const ink = {
+  branco: "#FFFFFF",
+  laranja: "#6B2E0E",
+  marrom: "#3D1A08",
+  amarelo: "#5C4300",
+  ciano: "#174A63",
+  verde: "#14532D",
+  rosa: "#6B2346",
+  azul: "#1F4E85",
+  roxo: "#3B0A3D",
+};
 
-function AssetBg({ src, className }: { src: ImgAsset; className?: string }) {
-  if (typeof src === "string") {
-    return <img src={src} alt="" aria-hidden="true" className={className} />;
-  }
-  const Svg = src;
-  return <Svg aria-hidden="true" preserveAspectRatio="none" className={className} />;
+interface BannerArt {
+  src: ImgAsset;
+  /** Cor do miolo, que preenche o banner além da largura da arte. */
+  fill: string;
+  color: string;
+  /** Altura de projeto, em px. As demais medidas são relativas a ela. */
+  height: number;
+  /** Trecho do ícone à esquerda (frações da arte) e recuo do título, em px. */
+  iconFrom?: number;
+  iconTo: number;
+  textStart: number;
+  /** Início (fração) e largura (px) do ornamento à direita, quando existe. */
+  endFrom?: number;
+  endWidth?: number;
+  /** Largura do ornamento no celular, em px; 0 esconde. */
+  endMobile?: number;
+  shape: "rounded" | "square" | "arrow";
+  /** Faixa decorativa na ponta esquerda, em vez de ícone. */
+  strip?: boolean;
+  /** A arte ocupa todo o fundo do título. */
+  fullBleed?: boolean;
+  /** Respiro no topo, quando a área do título não ocupa a altura toda. */
+  textTop?: number;
 }
+
+const faixa = (src: ImgAsset, fill: string, color: string, iconTo: number): BannerArt => ({
+  src, fill, color, iconTo, height: 70, textStart: 94, shape: "rounded", strip: true,
+});
+const icone = (src: ImgAsset, fill: string, color: string, width: number, textStart: number): BannerArt => ({
+  src, fill, color, height: 70, textStart, shape: "rounded",
+  iconTo: textStart / width, endFrom: 1 - 106 / width, endWidth: 106, endMobile: 0,
+});
+const fixacao = (src: ImgAsset, fill: string, color: string, textStart = 120): BannerArt => ({
+  src, fill, color, height: 87, textStart, shape: "square",
+  iconTo: 0.73, endFrom: 0.726, endWidth: 206, endMobile: 0,
+});
+const capsula = (src: ImgAsset, fill: string, color: string, endFrom: number, endWidth: number): BannerArt => ({
+  src, fill, color, height: 70, textStart: 32, shape: "rounded", fullBleed: true,
+  iconTo: endFrom, endFrom, endWidth, endMobile: 88,
+  textTop: endWidth > 400 ? 10 : 0,
+});
+const seta = (src: ImgAsset, fill: string, color: string, textStart: number): BannerArt => ({
+  src, fill, color, height: 94, textStart, shape: "arrow",
+  iconFrom: 0.1, iconTo: 0.27, endFrom: 0.63, endWidth: 300, endMobile: 0,
+});
+
+export const banners = {
+  faixaWifi: icone(faixaWifi, "#BDDEA1", ink.verde, 723, 78),
+  referencias: icone(referencias, "#BDDEA1", ink.verde, 723, 102),
+  minifaixaLaranja: faixa(minifaixaLaranja, "#FFDDB8", ink.laranja, 0.095),
+  minifaixaLaranjaEscuro: faixa(minifaixaLaranjaEscuro, "#F27933", ink.marrom, 0.15),
+  fixacaoLaranja: fixacao(fixacaoLaranja, "#FDD79B", ink.laranja),
+  minifaixaCiano: faixa(minifaixaCiano, "#D5FFFF", ink.ciano, 0.12),
+  minifaixaCianoEscuro: faixa(minifaixaCianoEscuro, "#1C979A", ink.branco, 0.15),
+  minifaixaVerde: faixa(minifaixaVerde, "#D5F8C1", ink.verde, 0.12),
+  minifaixaVerdeEscuro: faixa(minifaixaVerdeEscuro, "#44A936", ink.branco, 0.15),
+  minifaixaVerde2: faixa(minifaixaVerde2, "#D9F5C0", ink.verde, 0.12),
+  minifaixaAzulEscuro: faixa(minifaixaAzulEscuro, "#296E9D", ink.branco, 0.12),
+  fixacaoAmarelo: fixacao(fixacaoAmarelo, "#FFEDB8", ink.amarelo),
+  fixacaoCiano: fixacao(fixacaoCiano, "#AFF1F3", ink.ciano),
+  fixacaoVerde: fixacao(fixacaoVerde, "#BDDEA1", ink.verde),
+  fixacaoLaranja2: fixacao(fixacaoLaranja2, "#FFD9B0", ink.laranja, 138),
+  autoavaliacao: fixacao(autoavaliacao, "#FFEBB7", ink.amarelo),
+  audiovisualLaranja: icone(audiovisualLaranja, "#FFE6D0", ink.laranja, 723, 118),
+  audiovisualAzul: icone(audiovisualAzul, "#D5FFFF", ink.ciano, 723, 118),
+  audiovisualAmarelo: icone(audiovisualAmarelo, "#FFEDB8", ink.amarelo, 723, 118),
+  leitura: icone(leitura, "#FFE6D0", ink.laranja, 723, 110),
+  leituraLaranja: icone(leituraLaranja, "#FFE7CF", ink.laranja, 927, 80),
+  tarefa: icone(tarefa, "#FDD79B", ink.laranja, 653, 98),
+  tarefaAzul: { ...faixa(tarefaAzul, "#D8FFFF", ink.ciano, 0.15), textStart: 98, strip: false },
+  artigos: faixa(artigos, "#2A6E9E", ink.branco, 0.08),
+  minifaixaMarrom: faixa(minifaixaMarrom, "#FFEBB5", ink.amarelo, 0.12),
+  avaliativo: capsula(avaliativo, "#FBE0DC", ink.rosa, 0.59, 421),
+  i: capsula(iBG, "#F6DDCC", ink.laranja, 0.59, 421),
+  ii: capsula(iiBG, "#EEDCB2", ink.amarelo, 0.59, 421),
+  iii: capsula(iiiBG, "#EFC8CD", ink.rosa, 0.59, 421),
+  iv: capsula(ivBG, "#1F8080", ink.branco, 0.78, 163),
+  v: capsula(vBG, "#E753E9", ink.roxo, 0.78, 163),
+  vi: capsula(viBG, "#46F78B", ink.verde, 0.78, 163),
+  minifaixalaranjaEDC: faixa(minifaixalaranjaEDC, "#FEF3EB", ink.laranja, 0.12),
+  minifaixarosaEDC: faixa(minifaixarosaEDC, "#FFF6FA", ink.rosa, 0.12),
+  minifaixaverdeEDC: faixa(minifaixaverdeEDC, "#EEFEEC", ink.verde, 0.12),
+  minifaixaazulEDC: faixa(minifaixaazulEDC, "#ECF5FE", ink.azul, 0.12),
+  parapraticarEDC: seta(parapraticarEDC, "#EA8914", ink.marrom, 142),
+  atividadeavaliativaEDC: seta(atividadeavaliativaEDC, "#4A90E2", ink.branco, 122),
+} satisfies Record<string, BannerArt>;
+
+export type MinibannerVariant = keyof typeof banners;
 
 export interface MinibannerProps {
   children: React.ReactNode;
+  /** Cor do título. Por padrão, o tom legível sobre a arte da variante. */
   fontColor?: string;
-  variant?:
-    | "faixaWifi"
-    | "referencias"
-    | "minifaixaLaranja"
-    | "minifaixaLaranjaEscuro"
-    | "fixacaoLaranja"
-    | "minifaixaCiano"
-    | "minifaixaCianoEscuro"
-    | "minifaixaVerde"
-    | "minifaixaVerdeEscuro"
-    | "minifaixaVerde2"
-    | "minifaixaAzulEscuro"
-    | "fixacaoAmarelo"
-    | "fixacaoCiano"
-    | "fixacaoVerde"
-    | "fixacaoLaranja2"
-    | "autoavaliacao"
-    | "audiovisualLaranja"
-    | "audiovisualAzul"
-    | "audiovisualAmarelo"
-    | "leitura"
-    | "leituraLaranja"
-    | "tarefa"
-    | "tarefaAzul"
-    | "artigos"
-    | "minifaixaMarrom"
-    | "avaliativo"
-    | "ii"
-    | "iii"
-    | "iv"
-    | "v"
-    | "vi"
-    | "minifaixalaranjaEDC"
-    | "minifaixarosaEDC"
-    | "minifaixaverdeEDC"
-    | "minifaixaazulEDC"
-    | "parapraticarEDC"
-    | "atividadeavaliativaEDC";
+  variant?: MinibannerVariant;
   width?: string;
   height?: string;
   mobileWidth?: string;
@@ -103,173 +154,93 @@ export interface MinibannerProps {
   mobileHeight?: string;
 }
 
+function useMedia(query: string) {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const update = () => setMatches(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [query]);
+  return matches;
+}
+
 export const Minibanner: React.FC<MinibannerProps> = ({
   children,
   variant = "ii",
-  fontColor = "#FFFFFF",
+  fontColor,
   width,
   height,
   mobileWidth,
   tabletHeight,
   mobileHeight,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(max-width: 660px)").matches;
-  });
-  const [isTablet, setIsTablet] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(min-width: 661px) and (max-width: 1024px)").matches;
-  });
+  const isMobile = useMedia("(max-width: 660px)");
+  const isTablet = useMedia("(min-width: 661px) and (max-width: 1024px)");
+  const art: BannerArt = banners[variant] ?? banners.i;
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mqlMobile = window.matchMedia("(max-width: 660px)");
-    const mqlTablet = window.matchMedia("(min-width: 661px) and (max-width: 1024px)");
-    const onMobileChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    const onTabletChange = (e: MediaQueryListEvent) => setIsTablet(e.matches);
-    setIsMobile(mqlMobile.matches);
-    setIsTablet(mqlTablet.matches);
-    mqlMobile.addEventListener("change", onMobileChange);
-    mqlTablet.addEventListener("change", onTabletChange);
-    return () => {
-      mqlMobile.removeEventListener("change", onMobileChange);
-      mqlTablet.removeEventListener("change", onTabletChange);
-    };
-  }, []);
+  const customHeight = (isMobile ? mobileHeight : isTablet ? tabletHeight : undefined) ?? height;
+  const boxHeight = customHeight ?? `${isMobile ? Math.round(art.height * 0.86) : art.height}px`;
+  // Ícone e ornamento acompanham a altura; os recuos precisam da mesma escala.
+  const scale = /^[\d.]+px$/.test(boxHeight) ? parseFloat(boxHeight) / art.height : 1;
+  const boxWidth = (isMobile ? mobileWidth : undefined) ?? width;
 
-  const getHeight = () => {
-    if (height) return height;
-
-    switch (variant) {
-      case "autoavaliacao":
-      case "fixacaoLaranja":
-      case "fixacaoLaranja2":
-      case "fixacaoAmarelo":
-      case "fixacaoCiano":
-      case "fixacaoVerde":
-        return "87px";
-      case "minifaixarosaEDC":
-        return isMobile ? "100px" : "77px";
-      case "atividadeavaliativaEDC":
-      case "parapraticarEDC":
-        return "94px";
-      default:
-        return "70px";
-    }
-  };
-
-  const h5ClassName =
-    variant === "fixacaoLaranja2"
-      ? "pl-32 sm:pl-16 md:pl-24 font-bold text-3xl sm:text-3xl md:text-4xl text-center md:text-left"
-      : variant === "minifaixarosaEDC"
-      ? "pl-20 sm:pl-12 md:pl-14 font-semibold sm:text-center md:text-left"
-      : "pl-16 sm:pl-12 md:pl-14 font-semibold text-center md:text-left";
-
-  const backgroundImage = (): ImgAsset => {
-    switch (variant) {
-      case "faixaWifi":
-        return faixaWifi;
-      case "avaliativo":
-        return avaliativo;
-      case "artigos":
-        return artigos;
-      case "audiovisualAmarelo":
-        return audiovisualAmarelo;
-      case "audiovisualAzul":
-        return audiovisualAzul;
-      case "audiovisualLaranja":
-        return audiovisualLaranja;
-      case "minifaixaCiano":
-        return minifaixaCiano;
-      case "minifaixaVerde":
-        return minifaixaVerde;
-      case "minifaixaVerdeEscuro":
-        return minifeixaVerdeEscuro;
-      case "minifaixaVerde2":
-        return minifaixaVerde2;
-      case "minifaixaAzulEscuro":
-        return minifaixaAzulEscuro;
-      case "fixacaoLaranja":
-        return fixacaoLaranja;
-      case "fixacaoLaranja2":
-        return fixacaoLaranja2;
-      case "fixacaoAmarelo":
-        return fixacaoAmarelo;
-      case "fixacaoCiano":
-        return fixacaoCiano;
-      case "minifaixaCianoEscuro":
-        return minifaixaCianoEscuro;
-      case "fixacaoVerde":
-        return fixacaoVerde;
-      case "minifaixaLaranja":
-        return minifaixaLaranja;
-      case "minifaixaLaranjaEscuro":
-        return minifaixaLaranjaEscuro;
-      case "referencias":
-        return referencias;
-      case "autoavaliacao":
-        return autoavaliacao;
-      case "minifaixaMarrom":
-        return minifaixaMarrom;
-      case "tarefa":
-        return tarefa;
-      case "tarefaAzul":
-        return tarefaAzul;
-      case "leitura":
-        return leitura;
-      case "leituraLaranja":
-        return leituraLaranja;
-      case "ii":
-        return iiBG;
-      case "iii":
-        return iiiBG;
-      case "iv":
-        return ivBG;
-      case "v":
-        return vBG;
-      case "vi":
-        return viBG;
-      case "minifaixalaranjaEDC":
-        return minifaixalaranjaEDC;
-      case "minifaixarosaEDC":
-        return minifaixarosaEDC;
-      case "minifaixaverdeEDC":
-        return minifaixaverdeEDC;
-      case "minifaixaazulEDC":
-        return minifaixaazulEDC;
-      case "parapraticarEDC":
-        return parapraticarEDC;
-      case "atividadeavaliativaEDC":
-        return atividadeavaliativaEDC;
-      default:
-        return iBG;
-    }
-  };
-
-  const hasRoundedCorners =
-    variant !== "fixacaoLaranja" &&
-    variant !== "fixacaoLaranja2" &&
-    variant !== "fixacaoVerde" &&
-    variant !== "fixacaoCiano" &&
-    variant !== "fixacaoAmarelo";
+  const endWidth = art.endFrom === undefined ? 0 : (isMobile ? art.endMobile ?? 0 : art.endWidth ?? 0) * scale;
+  const isArrow = art.shape === "arrow";
+  // Se o título quebrar linhas, o ícone mantém o tamanho; a faixa cresce, mas só na altura.
+  const isStrip = art.strip === true;
+  const fixedIcon = !isStrip && !art.fullBleed && (art.shape === "rounded" || endWidth === 0);
 
   return (
-    <div className="w-full">
+    <div className="w-full my-8">
       <div
-        className={`relative overflow-hidden my-10 max-w-full ${hasRoundedCorners ? "rounded-tr-2xl rounded-br-2xl" : ""}`}
+        className="relative flex items-center max-w-full"
         style={{
-          width: isMobile ? mobileWidth || width || "fit-content" : width || "fit-content",
-          height: isMobile ? mobileHeight || getHeight() : isTablet ? tabletHeight || getHeight() : getHeight(),
-          color: fontColor,
+          boxSizing: "border-box",
+          width: boxWidth ?? "fit-content",
+          minWidth: boxWidth ? undefined : `min(100%, ${Math.max(480, endWidth + 280)}px)`,
+          minHeight: boxHeight,
+          paddingLeft: art.textStart * scale,
+          paddingTop: (art.textTop ?? 0) * scale,
+          paddingRight: endWidth + (isArrow ? 56 : 28),
+          color: fontColor ?? art.color,
         }}
       >
-        <AssetBg src={backgroundImage()} className="absolute inset-0 w-full h-full object-cover object-left" />
-        <div className="relative z-10 h-full px-4 sm:px-8 md:pl-16 flex items-center">
-          <div className="flex gap-4 sm:gap-8 items-center justify-center">
-            <h5 className={h5ClassName}>{children}</h5>
-          </div>
-        </div>
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 overflow-hidden"
+          style={{
+            // O ornamento "square" já traz o próprio recorte, com fundo transparente.
+            background:
+              art.shape === "square" && endWidth
+                ? `linear-gradient(${art.fill}, ${art.fill}) left bottom / calc(100% - ${endWidth}px) 91% no-repeat`
+                : art.fill,
+            borderRadius: art.shape === "rounded" ? "6px 16px 16px 6px" : undefined,
+            clipPath: isArrow
+              ? "polygon(0 9%, calc(100% - 30px) 0, 100% 55%, calc(100% - 52px) 100%, 0 92%)"
+              : undefined,
+          }}
+        >
+          {!isArrow && (
+            <ArtSlice
+              src={art.src}
+              to={art.iconTo}
+              height={fixedIcon ? art.height * scale : undefined}
+              style={isStrip ? { left: 0, width: 72 * scale } : { left: 0, right: endWidth }}
+            />
+          )}
+          {endWidth > 0 && <ArtSlice src={art.src} from={art.endFrom} style={{ right: 0, width: endWidth + 1 }} />}
+        </span>
+        {isArrow && (
+          <ArtSlice src={art.src} from={art.iconFrom} to={art.iconTo} height={art.height * scale} style={{ left: 0, width: art.textStart * scale }} />
+        )}
+        <h5
+          className="relative m-0 py-2 font-bold"
+          style={{ color: "inherit", fontFamily: TITLE_FONT, fontSize: "clamp(1.1875rem, 1rem + 0.7vw, 1.5rem)", lineHeight: 1.2 }}
+        >
+          {children}
+        </h5>
       </div>
     </div>
   );
