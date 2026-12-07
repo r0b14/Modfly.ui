@@ -59,8 +59,8 @@ npx modfly@latest add accordion
 - 🧩 **Atomic Design** — átomos, moléculas, organismos e templates, sem misturar camadas
 - ⚡ **Tree-shakeable** — build ESM + CJS + `.d.ts` via `tsup`, importe só o que usar
 - 🎨 **Tailwind CSS puro** — sem CSS-in-JS pesado, fácil de sobrescrever no seu tema
-- 🧭 **Zero acoplamento a router** — `Pagination`/`useModfy` recebem callbacks, funcionam com qualquer navegação
-- 🇧🇷 **Documentação 100% em PT-BR** — feita para times brasileiros de e-learning
+- 🧭 **Zero acoplamento a router** — `Pagination` recebe callbacks e funciona com qualquer navegação
+- 🇧🇷 **Documentação em português e inglês** — feita para times de e-learning
 - 🎓 **Componentes pedagógicos** — carrosséis, flashcards, acordeões didáticos e citações, não widgets de dashboard
 
 ---
@@ -89,57 +89,23 @@ flowchart LR
 | Framework | React 18 + TypeScript | UI reativa e totalmente tipada |
 | Estilo | Tailwind CSS | design system utilitário |
 | Bundler | tsup | saída ESM + CJS + `.d.ts` |
-| Docs | Next.js 15 (App Router) | site de documentação em PT-BR |
+| Docs | Next.js 16 (App Router) | portal em português e inglês |
 | Storybook | v8 + Vite | laboratório visual de componentes |
 
 ---
 
 ## Componentes
 
-### Átomos
+Todos têm story no Storybook e, com exceção do `PageRenderError`, página no portal.
 
-| Componente | Docs | npm | Story |
-|:---|:---:|:---:|:---:|
-| `ButtonLink` | — | — | ✅ |
-| `ButtonPdfDownload` | — | — | — |
-| `Tooltip` | — | — | — |
-| `Postit` | — | — | — |
-| `Check` | — | — | — |
+| Camada | Componentes |
+|:---|:---|
+| Átomos | `ButtonLink` · `ButtonPdfDownload` · `ButtonReference` · `Check` · `Exclamation` · `ImageFallback` · `PageRenderError` · `Postit` · `RangeBlue` · `RangeGreen` · `Tooltip` |
+| Moléculas | `CardFlip` · `Cards` · `CaseStudy` · `Citation` · `Embed` · `Figure` · `ImageList` · `IndentCitation` · `ListModule` · `MiniCards` · `QuestionReflect` · `QuoteText` · `Quotes` · `ReferenceModal` |
+| Organismos | `Accordion` · `HistoryTopics` · `LearningBlock` · `QuestionOptionHeader` · `StarList` · `TimelineWithCards` |
+| Templates | `Carousel` · `Container` · `Glossary` · `Minibanner` · `Pagination` · `Slider` · `TextWithImageBox` · `UnityBanner` |
 
-### Moléculas
-
-| Componente | Docs | npm | Story |
-|:---|:---:|:---:|:---:|
-| `Citation` | ✅ | — | ✅ |
-| `Cards` | — | — | ✅ |
-| `CardFlip` | — | — | ✅ |
-| `QuoteText` | — | — | ✅ |
-| `Figure` | — | — | ✅ |
-| `IndentCitation` | — | — | ✅ |
-| `ListModule` | — | — | ✅ |
-| `MiniCards` | — | — | ✅ |
-| `Embed` | — | — | ✅ |
-| `ImageList` | — | — | ✅ |
-
-### Organismos
-
-| Componente | Docs | npm | Story |
-|:---|:---:|:---:|:---:|
-| `Accordion` | — | — | ✅ |
-| `LearningBlock` | — | — | ✅ |
-| `StarList` | — | — | — |
-| `TimelineWithCards` | — | — | — |
-| `HistoryTopics` | — | — | — |
-
-### Templates
-
-| Componente | Docs | npm | Story |
-|:---|:---:|:---:|:---:|
-| `Carousel` | — | — | ✅ |
-| `Slider` | — | — | ✅ |
-| `Pagination` | — | — | ✅ |
-| `UnityBanner` | — | — | — |
-| `Glossary` | — | — | — |
+`ButtonLink`, `Tooltip`, `Cards`, `CardFlip`, `Quotes` e `Carousel` também têm a versão anterior, com o sufixo `Legacy`.
 
 ### `@modfly/ui-avamec` — sub-pacote
 
@@ -154,7 +120,7 @@ Questões interativas compatíveis com o padrão AVAMEC.
 ```
 Modfly.ui/
 ├── apps/
-│   ├── docs/              # site de documentação (Next.js 15)
+│   ├── docs/              # site de documentação (Next.js 16)
 │   ├── storybook/         # laboratório visual (Storybook v8)
 │   └── curso-template/    # aula de exemplo que consome os pacotes
 ├── packages/
@@ -223,17 +189,14 @@ pnpm add @modfly/ui
 npx modfly@latest add citation
 ```
 
-Adicione o caminho ao `content` do seu `tailwind.config`:
+Importe os estilos uma vez, na entrada da aplicação:
 
-```js
-content: [
-  "./src/**/*.{js,ts,jsx,tsx}",
-  "./node_modules/@modfly/ui/dist/**/*.js",
-]
+```tsx
+import '@modfly/ui/styles.css'
 ```
 
 ```tsx
-import { Citation, Accordion } from '@modfly/ui'
+import { Citation } from '@modfly/ui'
 
 export default function Aula() {
   return (
@@ -249,13 +212,7 @@ export default function Aula() {
 
 ## Roadmap
 
-```
-✅ Fase 0 — Monorepo + site de docs
-🔄 Fase 1 — Migração dos componentes para packages/ui
-🔄 Fase 2 — Deploy (Vercel) + domínio + npm
-🔄 Fase 3 — @modfly/ui-avamec (implementado; falta homologar na plataforma)
-🔄 Fase 4 — CLI + Changesets (implementados; falta publicar no npm)
-```
+Biblioteca, portal, Storybook, atividades AVAMEC e CLI estão implementados. Faltam a publicação no npm, a homologação no AVAMEC e o domínio público. Veja as [pendências da v1.1](docs/projeto/pendencias.md).
 
 ---
 
