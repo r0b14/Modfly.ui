@@ -115,20 +115,6 @@ iframe {
   -webkit-clip-path: polygon(17% 8%, 95% 14%, 92% 37%, 80% 50%, 7% 46%, 4% 17%);
   clip-path: polygon(17% 8%, 95% 14%, 92% 37%, 80% 50%, 7% 46%, 4% 17%);
 }
-.title-path {
-  background-image: url('assets/accordion/background.png');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  color: white;
-  width: fit-content;
-  padding: 1rem 5rem 1rem 4rem;
-  margin-bottom: 20px;
-
-  -webkit-clip-path: polygon(9% 0, 100% 13%, 96% 75%, 86% 100%, 4% 91%, 0% 25%);
-  clip-path: polygon(9% 0, 100% 13%, 96% 75%, 86% 100%, 4% 91%, 0% 25%);
-}
-
 .title-path-pink {
   background-color: #ff4d88;
   color: white;

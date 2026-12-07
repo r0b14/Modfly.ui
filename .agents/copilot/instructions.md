@@ -8,5 +8,5 @@
 
 ### Path Mapping
 - Library: `packages/ui`
-- Legacy: `packages/@legado`
+- Activities (AVAMEC): `packages/ui-avamec`
 - App: `apps/curso-template`

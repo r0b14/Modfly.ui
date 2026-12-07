@@ -9,7 +9,5 @@ module.exports = {
   ...cursoTemplateConfig,
   content: [
     path.resolve(__dirname, "../../packages/ui/src/**/*.{js,jsx,ts,tsx}"),
-    path.resolve(__dirname, "../curso-template/src/components/templates/**/*.{js,jsx,ts,tsx}"),
-    path.resolve(__dirname, "../curso-template/src/components/molecules/**/*.{js,jsx,ts,tsx}"),
   ],
 };

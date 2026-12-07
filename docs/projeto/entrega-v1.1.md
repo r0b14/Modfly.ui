@@ -20,7 +20,7 @@
 | Consumo | Curso-template usa os pacotes; verificação de tarballs fora do workspace com React 18 e 19 |
 | Operação | CI de qualidade, Changesets e workflow manual de candidatas/publicação com evidência de homologação |
 
-A migração preserva referências históricas em `packages/@legado`. Logos, layout institucional e infográficos continuam pertencendo ao curso. O pacote AVAMEC tem API nova; não converte automaticamente o progresso do legado.
+As referências históricas de `packages/@legado` foram removidas depois desta entrega e seguem no commit `3da1671`. Logos, layout institucional e infográficos continuam pertencendo ao curso. O pacote AVAMEC tem API nova; não converte automaticamente o progresso do legado.
 
 ## Evidências reproduzíveis
 

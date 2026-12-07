@@ -395,7 +395,7 @@ function PtContent() {
               Atualizado em <b style={{ color: "var(--ink-2)" }}>27 Mai 2026</b>
             </span>
             <a
-              href="https://github.com/r0b14/Modfly.ui/tree/main/apps/curso-template/src/components/molecules/citation"
+              href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/molecules/citation"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -783,7 +783,7 @@ function EnContent() {
               Last updated <b style={{ color: "var(--ink-2)" }}>May 27, 2026</b>
             </span>
             <a
-              href="https://github.com/r0b14/Modfly.ui/tree/main/apps/curso-template/src/components/molecules/citation"
+              href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/molecules/citation"
               target="_blank"
               rel="noopener noreferrer"
             >

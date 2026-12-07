@@ -11,8 +11,6 @@
 **/storybook-static
 **/*.tsbuildinfo
 packages/cli
-packages/@legado/assets
-modelPages
 docs
 tests
 playwright-report

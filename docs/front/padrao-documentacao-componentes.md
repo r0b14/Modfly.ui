@@ -196,7 +196,7 @@ function BookGreenIcon() {
 }
 ```
 
-O SVG original fica em `apps/curso-template/src/assets/`. Leia o arquivo e copie os paths.
+O SVG original fica em `assets/`, na pasta do componente em `packages/ui/src/components`. Leia o arquivo e copie os paths.
 
 ---
 
@@ -330,7 +330,7 @@ O SVG original fica em `apps/curso-template/src/assets/`. Leia o arquivo e copie
 ```tsx
 <footer className="pg-foot">
   <span>Atualizado em <b style={{ color: "var(--ink-2)" }}>27 Mai 2026</b></span>
-  <a href="https://github.com/r0b14/Modfly.ui/tree/main/apps/curso-template/src/components/molecules/nome"
+  <a href="https://github.com/r0b14/Modfly.ui/tree/main/packages/ui/src/components/molecules/nome"
      target="_blank" rel="noopener noreferrer">Ver fonte ↗</a>
   <a href="https://github.com/r0b14/Modfly.ui/issues"
      target="_blank" rel="noopener noreferrer">Reportar problema</a>
