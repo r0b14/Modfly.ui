@@ -22,4 +22,4 @@ O novo pacote não é uma troca direta de imports do legado. Consulte [o guia AV
 
 `packages/ui` e `packages/ui-avamec` são as fontes consumíveis. O Storybook e o curso-template consomem esses pacotes. As páginas de `apps/docs` são escritas à mão, conforme o [padrão de documentação](../front/padrao-documentacao-componentes.md).
 
-Os diretórios legados permanecem privados como referência. `rangeBlue`/`rangeGreen`, variantes de IndentCitation e `CaseStudy` já consolidam componentes que tinham diretórios duplicados. Logos, layout institucional e infográficos permanecem específicos de curso.
+O código original dos cursos saiu do repositório; para consultá-lo, use o commit `3da1671`. `rangeBlue`/`rangeGreen`, variantes de IndentCitation e `CaseStudy` já consolidam componentes que tinham diretórios duplicados. Logos, layout institucional e infográficos permanecem específicos de curso.

@@ -156,7 +156,7 @@ Modfly.ui/
 ├── apps/
 │   ├── docs/              # site de documentação (Next.js 15)
 │   ├── storybook/         # laboratório visual (Storybook v8)
-│   └── curso-template/    # app de consumo — fonte dos componentes
+│   └── curso-template/    # aula de exemplo que consome os pacotes
 ├── packages/
 │   ├── ui/                # core da biblioteca (@modfly/ui)
 │   ├── ui-avamec/         # questões interativas (@modfly/ui-avamec)
@@ -168,24 +168,16 @@ Modfly.ui/
 └── pnpm-workspace.yaml
 ```
 
-`packages/*` é o que é publicável; `apps/*` é quem consome. O `apps/docs` ainda está na "Fase Ponte" — importa direto do `curso-template` em vez de `@modfly/ui`, até a migração de cada componente ser concluída:
+`packages/*` é o que é publicável; `apps/*` é quem consome:
 
 ```mermaid
-flowchart TB
-    subgraph packages["📦 packages/ (publicável)"]
-        UI["ui — @modfly/ui"]
-    end
-    subgraph apps["apps/ (consumidores)"]
-        SB["storybook"]
-        DOCS["docs (Next.js)"]
-        CURSO["curso-template"]
-    end
-    NPM(["pnpm add @modfly/ui<br/>em qualquer curso"])
-
-    UI --> SB
-    UI --> NPM
-    CURSO -. "Fase Ponte (temporário)" .-> DOCS
-    UI -. "Fase B (meta)" .-> DOCS
+flowchart LR
+    UI["@modfly/ui"] --> SB["storybook"]
+    UI --> CURSO["curso-template"]
+    AVA["@modfly/ui-avamec"] --> SB
+    AVA --> CURSO
+    UI --> CLI["modfly (CLI)"]
+    AVA --> CLI
 ```
 
 ---

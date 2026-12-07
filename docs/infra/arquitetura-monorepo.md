@@ -12,7 +12,7 @@ Este projeto utiliza uma estrutura de **Monorepo** gerenciada por **pnpm workspa
 
 Contém os projetos que são executados ou publicados.
 
-- **`curso-template/`**: O projeto original do curso. Fonte dos componentes legado que estão sendo migrados para `packages/ui`.
+- **`curso-template/`**: Aula de exemplo que consome `@modfly/ui` e `@modfly/ui-avamec`.
 - **`docs/`**: Site de documentação oficial da Modfly UI (Next.js 15). É aqui que cada componente terá sua página pública com preview interativo, tabela de props e exemplos de código.
 - **`storybook/`**: Ambiente de desenvolvimento isolado. Usado durante a migração dos componentes — não é o destino final da documentação pública.
 
@@ -21,7 +21,8 @@ Contém os projetos que são executados ou publicados.
 Contém o código que é compartilhado entre as aplicações.
 
 - **`ui/`**: A biblioteca de componentes limpos (`@modfy/ui`), em TypeScript + Tailwind. Este é o pacote publicado no npm e importado pelo `apps/docs` para renderizar os previews.
-- **`@legado/`**: Componentes e assets originais. Serve como fonte para a migração e backup do código anterior.
+- **`ui-avamec/`**: Questões interativas com integração AVAMEC.
+- **`cli/`**: CLI `modfly`, que copia componentes para o projeto.
 - **`tsconfig/`**: Configurações de TypeScript compartilhadas para consistência em todo o monorepo.
 
 ### `.agents/` (Inteligência Artificial)
@@ -62,7 +63,7 @@ Executados na raiz do projeto:
 
 ## Fluxo de Desenvolvimento
 
-1. **Localize o Código Antigo**: Se precisar de um componente que já existia, ele está em `packages/@legado/components`.
+1. **Localize o Código Antigo**: Se precisar de um componente que já existia, ele está no histórico do Git, no commit `3da1671`.
 2. **Migre para a UI**: Abstraia o componente, remova lógica hardcoded e mova-o para `packages/ui/src/components`.
 3. **Use no Curso**: No `apps/curso-template`, importe os componentes da biblioteca oficial via `@modfy/ui`.
 
