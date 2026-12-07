@@ -15,18 +15,21 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
+      "require": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && tailwindcss -i src/styles.css -o dist/styles.css --minify",
     "dev": "tsup --watch",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -36,13 +39,36 @@
     "@emotion/css": "^11.13.5"
   },
   "devDependencies": {
+    "@eslint/js": "^9",
     "@modfly/tsconfig": "workspace:*",
+    "@storybook/react": "^8.0.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
+    "esbuild-plugin-svgr": "^2.1.0",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "jsdom": "^26",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "tailwindcss": "^3.4.19",
     "tsup": "^8.0.0",
-    "esbuild-plugin-svgr": "^2.1.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8",
+    "vite": "^5.0.0",
+    "vite-plugin-svgr": "^4.3.0",
+    "vitest": "^3.2.0"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/r0b14/Modfly.ui.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
