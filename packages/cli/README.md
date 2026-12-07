@@ -59,6 +59,6 @@ As edições ficam no seu projeto. Atualizar um pacote npm não atualiza automat
 
 ## Documentação
 
-[Site](https://modfly.design) · [Monorepo e tarballs](../../README.md#início-rápido) · [Evidências da release](../../docs/projeto/entrega-v1.1.md)
+[Site](https://modfly.design) · [Monorepo e tarballs](../../README.md#início-rápido) · [Pendências da release](../../docs/projeto/pendencias.md)
 
 Os domínios públicos ainda dependem da configuração de publicação registrada no relatório.

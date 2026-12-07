@@ -105,38 +105,29 @@ Exemplo de payload para uma atividade no **Módulo 2**, **Slide 12**, contendo *
 
 1. **Consistência de IDs**: É crucial que o `identificador` da questão (`S12M2_1`) coincida com o `identificador` da atividade (`moduloAvaliativo_S12M2`) em seus prefixos. IDs órfãos (ex: questão `S11M1_1` dentro da atividade `S12M2`) causam erro 500 ou rejeição silenciosa na API.
 2. **Validação Local**: Como o payload envia apenas o resultado final, toda a lógica de validação (qual alternativa é a correta, quantas seleções são permitidas, etc.) deve estar implementada e testada no componente React antes do envio.
-3. **QuestionsContext**: A geração deste payload é centralizada no método `preparePayload` do `QuestionsContext`. Evite construir payloads manualmente nos componentes para prevenir regressões.
+3. **Payload centralizado**: o `@modfly/ui-avamec` monta este payload a partir da `ActivityDefinition`. Não o construa manualmente nos componentes.
 
-## 7. Persistência Híbrida (Sidecar) - "QuestionMultipleAnswer"
+## 7. Respostas detalhadas
 
-Para questões complexas (Múltipla Escolha) que exigem a persistência exata de quais checkboxes foram marcados, mas onde o padrão do AVAMEC exige apenas status binário (Certo/Errado), utiliza-se o padrão **Sidecar**.
+O payload binário garante nota e tentativas, mas não guarda o que o aluno marcou. Esse estado vai em um canal separado, com `registrarDadosGenericos` e `obterDadosGenericos`. A chave e o fluxo estão em [avamec-v1.1.md](avamec-v1.1.md#persistência-e-tentativas).
 
-### 7.1. O Problema
+## 8. Leitura do resultado
 
-Se enviarmos o payload customizado (ex: `{chave: "2", valor: "1"}`) para persistir que o usuário marcou a opção 2, a API do AVAMEC pode rejeitar ou falhar em contabilizar como "tentativa válida" se esperar apenas o padrão binário. Se enviarmos apenas o binário, perdemos a informação de qual opção o usuário marcou ao recarregar a página (o usuário vê a opção 1 marcada pois o binário "1" é interpretado como índice).
-
-### 7.2. A Solução (Dados Genéricos)
-
-Utilizamos um canal secundário de dados (`API.registrarDadosGenericos`) para salvar o estado visual granular.
-
-**Fluxo de Envio (`SendActivityButton`):**
-
-1. Envia `registrarRespostaAtividade` com payload estritamente binário (1=Acerto, 0=Erro) para garantir nota e tentativas.
-2. Envia `registrarDadosGenericos` com um JSON contendo os índices reais selecionados.
-
-**Chave do Dado Genérico:**
-`selections_M{modulo}_S{slide}`
-
-**Valor do Dado Genérico:**
+`obterRespostaAtividade(identificador)` devolve a avaliação registrada. O pacote usa `situacao` e `nota` para saber se a atividade já foi avaliada. Formato conforme a seção 5.5.6 do documento técnico do AVAMEC:
 
 ```json
 {
-  "1": [2, 3, 5], // Questão 1: Índices 2, 3 e 5 selecionados
-  "2": [1, 4]     // Questão 2: Índices 1 e 4 selecionados
+  "status": 200,
+  "data": {
+    "nota": 10,
+    "situacao": "AVALIADA",
+    "mapaAtributos": { "quantidadeRespostasResgistradas": 1 },
+    "questoesUsuario": [
+      {
+        "questao": { "identificador": "S12M2_1", "tipoQuestao": "INTEGRAL" },
+        "respostas": [{ "chave": "1", "valor": "1" }]
+      }
+    ]
+  }
 }
 ```
-
-**Fluxo de Leitura (`QuestionMultipleAnswer`):**
-
-1. Chama `obterRespostaAtividade` para verificar status ("AVALIADA") e bloquear interface.
-2. Chama `obterDadosGenericos` para recuperar quais checkboxes devem aparecer marcados.

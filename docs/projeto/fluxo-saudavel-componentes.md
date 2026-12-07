@@ -8,7 +8,8 @@ Nem tudo que renderiza um componente é fonte de verdade.
 
 | Papel | Caminho | Função |
 |---|---|---|
-| Fonte original de curso | `apps/curso-template` | Lugar onde componentes podem nascer no contexto de um curso real. |
+| Origem | Projeto do curso | Lugar onde componentes podem nascer no contexto de um curso real. |
+| Aula de exemplo | `apps/curso-template` | Consome os pacotes como um curso faria. |
 | Validação visual | `apps/storybook` | Laboratório para testar estados, variantes, responsividade e assets. |
 | Fonte consumível da lib | `packages/ui` | API pública importada por consumidores via `@modfly/ui`. |
 | Documentação pública | `apps/docs` | Guia editorial, exemplos curados, props e demonstrações públicas. |
@@ -18,7 +19,7 @@ Regra: **Storybook e Docs são consumidores/renderizadores; `packages/ui` é a f
 ## Fluxo saudável
 
 ```text
-apps/curso-template ou novo componente isolado
+projeto do curso ou novo componente isolado
         ↓
 Storybook valida visualmente
         ↓
@@ -57,7 +58,7 @@ O Storybook entra antes da documentação pública porque ele é o ambiente cert
 - Criar rota estática `apps/docs/app/(dashboard)/docs/components/<slug>/page.tsx`.
 - Documentar uso, props, variantes, acessibilidade e exemplos copiáveis.
 - A página deve representar a API pública de `@modfly/ui`.
-- Enquanto houver incompatibilidade de assets/CSS no Next.js, o preview pode ser recriado visualmente, mas deve ser conferido contra o Storybook.
+- O preview é recriado na página e deve ser conferido contra o Storybook.
 
 ## Antipadrões a evitar
 
@@ -66,16 +67,6 @@ O Storybook entra antes da documentação pública porque ele é o ambiente cert
 - `packages/ui` importar arquivos de `apps/*`.
 - Documentar props que não existem mais no componente exportado.
 - Manter preview da docs divergente da story aprovada.
-
-## Plano de ação
-
-1. Definir a ordem de componentes prioritários: começar pelos que já estão migrados em `packages/ui` e têm maior uso nos cursos.
-2. Para cada componente, criar ou revisar stories no `apps/storybook` com estados principais e variantes reais.
-3. Confirmar que a implementação final está em `packages/ui` e exportada por `packages/ui/src/index.ts`.
-4. Criar ou atualizar a página em `apps/docs` usando a API pública como referência.
-5. Conferir visualmente Docs vs Storybook antes de considerar a página publicada.
-6. Quando o componente depender de assets por curso, aplicar asset maps antes de expandir variantes.
-7. Automatizar o fluxo em CI depois: build de `packages/ui`, build do Storybook e build de `apps/docs`.
 
 ## Critério de pronto por componente
 
