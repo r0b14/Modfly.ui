@@ -22,7 +22,7 @@ Uma biblioteca de componentes React feita para quem constrói cursos — não da
 
 <br/>
 
-[**Documentação**](https://modfly.design) · [**Storybook**](https://storybook.modfly.design) · [**npm**](https://npmjs.com/package/@modfly/ui) · [**Issues**](https://github.com/modfly-ui/ui/issues)
+[**Documentação**](https://modfly.design) · [**Storybook**](https://storybook.modfly.design) · [**npm**](https://npmjs.com/package/@modfly/ui) · [**Issues**](https://github.com/r0b14/Modfly.ui/issues)
 
 </div>
 
@@ -195,8 +195,8 @@ flowchart TB
 npm install -g pnpm
 
 # Clone e instale
-git clone https://github.com/modfly-ui/ui
-cd ui
+git clone https://github.com/r0b14/Modfly.ui
+cd Modfly.ui
 pnpm install
 
 # Inicie o ambiente completo
